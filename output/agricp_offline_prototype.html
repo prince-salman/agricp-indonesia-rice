@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRI-CP: Kalkulator Keputusan Irigasi Presisi 3-Zona (Luring)</title>
+<style>
+  * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+  body { margin: 0; padding: 24px; background: #FFFFFF; color: #111111; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; border: 1.5px solid #111111; padding: 22px 26px; }
+  h1 { font-size: 18px; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.3px; }
+  .sub { font-size: 12.5px; color: #333333; margin: 0 0 18px 0; border-bottom: 1px solid #111111; padding-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+  input, select { width: 100%; padding: 7px 8px; border: 1px solid #111111; background: #FFFFFF; font-size: 13px; border-radius: 0; }
+  button { margin-top: 16px; width: 100%; padding: 10px; background: #111111; color: #FFFFFF; border: 1px solid #111111; font-size: 13px; font-weight: bold; cursor: pointer; border-radius: 0; }
+  button:hover { background: #333333; }
+  .out { margin-top: 18px; border: 1.5px solid #111111; padding: 14px 16px; background: #F9F9F9; }
+  .out h2 { font-size: 14px; margin: 0 0 10px 0; text-transform: uppercase; border-bottom: 1px solid #111111; padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { border: 1px solid #111111; padding: 6px 8px; text-align: left; }
+  th { background: #EFEFEF; }
+  .foot { margin-top: 14px; font-size: 11px; color: #444444; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AGRI-CP: Purwarupa Luring Keputusan Irigasi Padi 3-Zona</h1>
+  <p class="sub">Implementasi ringkas neraca air zona akar FAO-56 (TAW = 100 mm, RAW = 45 mm) dan protokol keputusan selektif Conformal Prediction untuk penyuluh pertanian lapangan (PPL) dan Gapoktan tanpa sensor tanah.</p>
+
+  <div class="grid">
+    <div>
+      <label for="loc">Sentra Lumbung Padi</label>
+      <select id="loc">
+        <option value="Lamongan">Lamongan (Jawa Timur)</option>
+        <option value="Jember">Jember (Jawa Timur)</option>
+        <option value="Indramayu">Indramayu (Jawa Barat)</option>
+        <option value="Grobogan">Grobogan (Jawa Tengah)</option>
+        <option value="Pinrang">Pinrang (Sulawesi Selatan)</option>
+      </select>
+    </div>
+    <div>
+      <label for="dr0">Defisit Air Zona Akar Saat Ini Dr,t (mm, 0-100)</label>
+      <input id="dr0" type="number" step="0.5" min="0" max="100" value="38.0">
+    </div>
+    <div>
+      <label for="et0">Rerata Evapotranspirasi Referensi ET0 Harian (mm/hari)</label>
+      <input id="et0" type="number" step="0.1" min="1" max="10" value="4.5">
+    </div>
+    <div>
+      <label for="p7">Prakiraan/Akumulasi Curah Hujan 7 Hari (mm)</label>
+      <input id="p7" type="number" step="1" min="0" max="300" value="18.0">
+    </div>
+    <div>
+      <label for="cdd">Jumlah Hari Kering Berturut-Turut (CDD, hari)</label>
+      <input id="cdd" type="number" step="1" min="0" max="90" value="6">
+    </div>
+    <div>
+      <label for="qhalf">Setengah Lebar Interval Conformal ACI (mm, default 17.3)</label>
+      <input id="qhalf" type="number" step="0.5" min="5" max="35" value="17.3">
+    </div>
+  </div>
+
+  <button onclick="evaluateAgricp()">HITUNG PREDIKSI H+7 &amp; ZONA KEPUTUSAN AGRI-CP</button>
+
+  <div class="out" id="resultBox">
+    <h2>Hasil Evaluasi Taktis H+7</h2>
+    <p id="summaryText">Tekan tombol di atas untuk menjalankan simulasi neraca air FAO-56 dan protokol 3-zona secara luring.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Nilai Estimasi</th>
+          <th>Keterangan Operasional</th>
+        </tr>
+      </thead>
+      <tbody id="resRows"></tbody>
+    </table>
+  </div>
+
+  <p class="foot">Catatan: Purwarupa luring ini menggunakan neraca air FAO-56 deterministik (Kc = 1,05; efisiensi hujan efektif 0,80) dikombinasikan dengan kalibrasi batas ketidakpastian berbasis eksperimen AGRI-CP 2015-2025. Untuk operasional lapangan penuh, kalibrasi ulang dengan penakar hujan lokal direkomendasikan.</p>
+</div>
+
+<script>
+function evaluateAgricp() {
+  const t0 = performance.now();
+  const loc = document.getElementById("loc").value;
+  let dr = Math.min(100, Math.max(0, parseFloat(document.getElementById("dr0").value) || 0));
+  const et0 = Math.max(0.5, parseFloat(document.getElementById("et0").value) || 4.3);
+  const p7 = Math.max(0, parseFloat(document.getElementById("p7").value) || 0);
+  const cdd = Math.max(0, parseFloat(document.getElementById("cdd").value) || 0);
+  const qhalf = Math.max(5, parseFloat(document.getElementById("qhalf").value) || 17.3);
+
+  const TAW = 100.0, RAW = 45.0, KC = 1.05;
+  const pDaily = p7 / 7.0;
+  for (let d = 0; d < 7; d++) {
+    const ks = dr <= RAW ? 1.0 : Math.max(0.0, (TAW - dr) / (TAW - RAW));
+    dr = Math.min(TAW, Math.max(0.0, dr + KC * et0 * ks - 0.80 * pDaily));
+  }
+  const lo = Math.max(0.0, dr - qhalf);
+  const hi = Math.min(100.0, dr + qhalf);
+  const logit = 0.14 * (dr - RAW) + 0.04 * (cdd - 5);
+  const prob = 1.0 / (1.0 + Math.exp(-logit));
+
+  let zone = "ZONA 3: RAGU (VERIFIKASI LAPANGAN PPL)";
+  let action = "Batas interval 90% melintasi ambang kritis RAW (45 mm). Eskalasi cek fisik tinggi muka air petak oleh PPL/P3A.";
+  if (hi <= RAW) {
+    zone = "ZONA 1: AMAN {0}";
+    action = "Batas atas interval tetap <= 45 mm. Tunda pengoperasian pompa/pintu irigasi untuk menghemat air dan biaya BBM.";
+  } else if (lo > RAW) {
+    zone = "ZONA 2: SIAGA IRIGASI {1}";
+    action = "Batas bawah interval melampaui 45 mm. Jadwalkan giliran irigasi AWD atau pompa kelompok tani dalam jendela 7 hari.";
+  }
+  const dt = (performance.now() - t0).toFixed(3);
+
+  document.getElementById("summaryText").innerHTML =
+    "<strong>Lokasi:</strong> " + loc + " | <strong>Keputusan:</strong> " + zone + " (Waktu komputasi luring: " + dt + " ms)";
+
+  document.getElementById("resRows").innerHTML =
+    "<tr><td>Prediksi Titik Defisit Air H+7 (Dr,t+7)</td><td>" + dr.toFixed(1) + " mm</td><td>Ambang kritis RAW = 45,0 mm (TAW = 100 mm)</td></tr>" +
+    "<tr><td>Interval Ketidakpastian 90% (ACI-CQR)</td><td>[" + lo.toFixed(1) + " mm, " + hi.toFixed(1) + " mm]</td><td>Lebar interval = " + (hi - lo).toFixed(1) + " mm</td></tr>" +
+    "<tr><td>Probabilitas Stres Kritis H+7</td><td>" + (prob * 100).toFixed(1) + "%</td><td>Estimasi risiko pelampauan RAW 7 hari ke depan</td></tr>" +
+    "<tr><td>Rekomendasi Operasional Gapoktan/PPL</td><td colspan='2'>" + action + "</td></tr>";
+}
+evaluateAgricp();
+</script>
+</body>
+</html>

@@ -1,0 +1,1264 @@
+{
+  "conformal_ts": [
+    {
+      "title": "Adaptive Conformal Predictions for Time Series",
+      "year": 2022,
+      "doi": "https://doi.org/10.48550/arxiv.2202.07282",
+      "source": "International Conference on Machine Learning",
+      "cited_by": 391,
+      "oa_status": "hybrid",
+      "oa_url": "https://proceedings.mlr.press/v162/zaffran22a/zaffran22a.pdf",
+      "authors": [
+        "Margaux Zaffran",
+        "Aymeric Dieuleveut",
+        "Olivier Féron",
+        "Yannig Goude",
+        "Julie Josse"
+      ],
+      "biblio": {
+        "volume": "162",
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "year": 2021,
+      "doi": "https://doi.org/10.48550/arxiv.2106.00170",
+      "source": "neural information processing systems",
+      "cited_by": 918,
+      "oa_status": "diamond",
+      "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/0d441de75945e5acbc865406fc9a2559-Paper.pdf",
+      "authors": [
+        "Isaac Gibbs",
+        "Emmanuel J. Candès"
+      ],
+      "biblio": {
+        "volume": "34",
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Error-quantified Conformal Inference for Time Series",
+      "year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2502.00818",
+      "source": "International Conference on Learning Representations",
+      "cited_by": 20,
+      "oa_status": "diamond",
+      "oa_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/cab5ae2704d3e01f06a92512a5376b87-Paper-Conference.pdf",
+      "authors": [
+        "Junxi Wu",
+        "Die Hu",
+        "Yajie Bao",
+        "Shu‐Tao Xia",
+        "Changliang Zou"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Conformal Inference for Online Prediction with Arbitrary Distribution Shifts",
+      "year": 2022,
+      "doi": "https://doi.org/10.48550/arxiv.2208.08401",
+      "source": "arXiv",
+      "cited_by": 156,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/2208.08401",
+      "authors": [
+        "Isaac Gibbs",
+        "Emmanuel J. Candès"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Sequential Predictive Conformal Inference for Time Series",
+      "year": 2023,
+      "doi": "https://doi.org/10.48550/arxiv.2212.03463",
+      "source": "International Conference on Machine Learning",
+      "cited_by": 120,
+      "oa_status": "bronze",
+      "oa_url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+      "authors": [
+        "Xu, Chen",
+        "Yao Xie"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    }
+  ],
+  "cqr": [
+    {
+      "title": "Integrating Uncertainty Awareness into Conformalized Quantile Regression",
+      "year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2306.08693",
+      "source": "International Conference on Artificial Intelligence and Statistics",
+      "cited_by": 29,
+      "oa_status": "bronze",
+      "oa_url": "https://proceedings.mlr.press/v238/rossellini24a/rossellini24a.pdf",
+      "authors": [
+        "Raphael Rossellini",
+        "Rina Foygel Barber",
+        "Rebecca M. Willett"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Conformalized Fairness Via Quantile Regression",
+      "year": 2022,
+      "doi": "https://doi.org/10.52202/068431-0840",
+      "source": "neural information processing systems",
+      "cited_by": 36,
+      "oa_status": "diamond",
+      "oa_url": "https://doi.org/10.52202/068431-0840",
+      "authors": [
+        "Meichen Liu",
+        "Lei Ding",
+        "Dengdeng Yu",
+        "Wulong Liu",
+        "Linglong Kong"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "11561",
+        "last_page": "11572"
+      }
+    },
+    {
+      "title": "Conformalized Unconditional Quantile Regression",
+      "year": 2023,
+      "doi": "https://doi.org/10.48550/arxiv.2304.01426",
+      "source": "International Conference on Artificial Intelligence and Statistics",
+      "cited_by": 13,
+      "oa_status": "hybrid",
+      "oa_url": "https://proceedings.mlr.press/v206/alaa23a/alaa23a.pdf",
+      "authors": [
+        "Ahmed M. Alaa",
+        "Zeshan Hussain",
+        "David Alexander Sontag"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Ensemble Conformalized Quantile Regression for Probabilistic Time Series Forecasting",
+      "year": 2022,
+      "doi": "https://doi.org/10.1109/tnnls.2022.3217694",
+      "source": "IEEE Transactions on Neural Networks and Learning Systems",
+      "cited_by": 146,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/2202.08756",
+      "authors": [
+        "Vilde Jensen",
+        "Filippo Maria Bianchi",
+        "Stian Normann Anfinsen"
+      ],
+      "biblio": {
+        "volume": "35",
+        "issue": "7",
+        "first_page": "9014",
+        "last_page": "9025"
+      }
+    },
+    {
+      "title": "Improving conformalized quantile regression through cluster-based feature relevance",
+      "year": 2023,
+      "doi": "https://doi.org/10.1016/j.eswa.2023.122322",
+      "source": "Expert Systems with Applications",
+      "cited_by": 26,
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1016/j.eswa.2023.122322",
+      "authors": [
+        "Martim Sousa",
+        "Ana Maria Tomé",
+        "José Eduardo Moreira"
+      ],
+      "biblio": {
+        "volume": "238",
+        "issue": null,
+        "first_page": "122322",
+        "last_page": "122322"
+      }
+    }
+  ],
+  "conformal_intro": [
+    {
+      "title": "Conformal Prediction: A Gentle Introduction",
+      "year": 2023,
+      "doi": "https://doi.org/10.1561/2200000101",
+      "source": "Foundations and Trends® in Machine Learning",
+      "cited_by": 3706,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/2107.07511",
+      "authors": [
+        "Anastasios N. Angelopoulos",
+        "Stephen Bates"
+      ],
+      "biblio": {
+        "volume": "16",
+        "issue": "4",
+        "first_page": "494",
+        "last_page": "591"
+      }
+    },
+    {
+      "title": "Conformal prediction beyond exchangeability",
+      "year": 2023,
+      "doi": "https://doi.org/10.1214/23-aos2276",
+      "source": "The Annals of Statistics",
+      "cited_by": 1132,
+      "oa_status": "bronze",
+      "oa_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-51/issue-2/Conformal-prediction-beyond-exchangeability/10.1214/23-AOS2276.pdf",
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "biblio": {
+        "volume": "51",
+        "issue": "2",
+        "first_page": "816",
+        "last_page": "845"
+      }
+    },
+    {
+      "title": "A Gentle Introduction to Conformal Time Series Forecasting",
+      "year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2511.13608",
+      "source": "arXiv",
+      "cited_by": 13,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/2511.13608",
+      "authors": [
+        "Markus Stocker",
+        "W. Małgorzewicz",
+        "Fontana, M.",
+        "Souhaib Ben Taieb"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Adaptive Conformal Predictions for Time Series",
+      "year": 2022,
+      "doi": "https://doi.org/10.48550/arxiv.2202.07282",
+      "source": "International Conference on Machine Learning",
+      "cited_by": 391,
+      "oa_status": "hybrid",
+      "oa_url": "https://proceedings.mlr.press/v162/zaffran22a/zaffran22a.pdf",
+      "authors": [
+        "Margaux Zaffran",
+        "Aymeric Dieuleveut",
+        "Olivier Féron",
+        "Yannig Goude",
+        "Julie Josse"
+      ],
+      "biblio": {
+        "volume": "162",
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Improving Expert Predictions with Conformal Prediction",
+      "year": 2023,
+      "doi": "https://doi.org/10.48550/arxiv.2201.12006",
+      "source": "International Conference on Machine Learning",
+      "cited_by": 91,
+      "oa_status": "bronze",
+      "oa_url": "https://proceedings.mlr.press/v202/straitouri23a/straitouri23a.pdf",
+      "authors": [
+        "Eleni Straitouri",
+        "Lequn Wang",
+        "Nastaran Okati",
+        "Manuel Gomez-Rodriguez"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    }
+  ],
+  "lightgbm": [
+    {
+      "title": "lightgbm: Light Gradient Boosting Machine",
+      "year": 2020,
+      "doi": "https://doi.org/10.32614/cran.package.lightgbm",
+      "source": null,
+      "cited_by": 51,
+      "oa_status": "gold",
+      "oa_url": "https://cran.r-project.org/web/packages/lightgbm/lightgbm.pdf",
+      "authors": [
+        "Yu Shi",
+        "Guolin Ke",
+        "Damien Soukhavong",
+        "James Lamb",
+        "Qi Meng"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Diagnosis of Diabetes Mellitus Using Gradient Boosting Machine (LightGBM)",
+      "year": 2021,
+      "doi": "https://doi.org/10.3390/diagnostics11091714",
+      "source": "Diagnostics",
+      "cited_by": 396,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2075-4418/11/9/1714/pdf?version=1632306973",
+      "authors": [
+        "Derara Duba Rufo",
+        "Taye Girma Debelee",
+        "Achim Ibenthal",
+        "Worku Gachena Negera"
+      ],
+      "biblio": {
+        "volume": "11",
+        "issue": "9",
+        "first_page": "1714",
+        "last_page": "1714"
+      }
+    },
+    {
+      "title": "Practical Federated Gradient Boosting Decision Trees",
+      "year": 2020,
+      "doi": "https://doi.org/10.1609/aaai.v34i04.5895",
+      "source": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "cited_by": 282,
+      "oa_status": "diamond",
+      "oa_url": "https://doi.org/10.1609/aaai.v34i04.5895",
+      "authors": [
+        "Qinbin Li",
+        "Zeyi Wen",
+        "Bingsheng He"
+      ],
+      "biblio": {
+        "volume": "34",
+        "issue": "04",
+        "first_page": "4642",
+        "last_page": "4649"
+      }
+    },
+    {
+      "title": "Quantized Training of Gradient Boosting Decision Trees",
+      "year": 2022,
+      "doi": "https://doi.org/10.52202/068431-1367",
+      "source": "neural information processing systems",
+      "cited_by": 70,
+      "oa_status": "diamond",
+      "oa_url": "https://doi.org/10.52202/068431-1367",
+      "authors": [
+        "Yu Shi",
+        "Guolin Ke",
+        "Zhuoming Chen",
+        "Shuxin Zheng",
+        "Tie-Yan Liu"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "18822",
+        "last_page": "18833"
+      }
+    },
+    {
+      "title": "eFL-Boost: Efficient Federated Learning for Gradient Boosting Decision Trees",
+      "year": 2022,
+      "doi": "https://doi.org/10.1109/access.2022.3169502",
+      "source": "IEEE Access",
+      "cited_by": 52,
+      "oa_status": "gold",
+      "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/9668973/09761890.pdf",
+      "authors": [
+        "Fuki Yamamoto",
+        "Seiichi Ozawa",
+        "Lihua Wang"
+      ],
+      "biblio": {
+        "volume": "10",
+        "issue": null,
+        "first_page": "43954",
+        "last_page": "43963"
+      }
+    }
+  ],
+  "precip_ml_indo": [
+    {
+      "title": "Intelligent Forecasting of Flooding Intensity Using Machine Learning",
+      "year": 2024,
+      "doi": "https://doi.org/10.28991/cej-2024-010-10-010",
+      "source": "Civil Engineering Journal",
+      "cited_by": 20,
+      "oa_status": "diamond",
+      "oa_url": "https://www.civilejournal.org/index.php/cej/article/download/4969/pdf",
+      "authors": [
+        "Abraham Ayuen Ngong Deng",
+        ". Nursetiawan",
+        "Jazaul Ikhsan",
+        "Slamet Riyadi",
+        "Ahmad Zaki"
+      ],
+      "biblio": {
+        "volume": "10",
+        "issue": "10",
+        "first_page": "3269",
+        "last_page": "3291"
+      }
+    },
+    {
+      "title": "Flood Forecasting by Using Machine Learning: A Study Leveraging Historic Climatic Records of Bangladesh",
+      "year": 2023,
+      "doi": "https://doi.org/10.3390/w15223970",
+      "source": "Water",
+      "cited_by": 114,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4441/15/22/3970/pdf?version=1700099182",
+      "authors": [
+        "Adel D. Rajab",
+        "Hira Farman",
+        "Noman Islam",
+        "Darakhshan Syed",
+        "Mohamed A. Elmagzoub"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "22",
+        "first_page": "3970",
+        "last_page": "3970"
+      }
+    },
+    {
+      "title": "Machine Learning for Flood Prediction in Indonesia: Providing Online Access for Disaster Management Control",
+      "year": 2023,
+      "doi": "https://doi.org/10.9719/eeg.2023.56.1.65",
+      "source": "Economic and Environmental Geology",
+      "cited_by": 23,
+      "oa_status": "diamond",
+      "oa_url": "https://www.kseeg.org/journal/download_pdf.php?doi=10.9719/EEG.2023.56.1.65",
+      "authors": [
+        "Reta L. Puspasari",
+        "Daeung Yoon",
+        "Hyun Suk Kim",
+        "Kyoung‐Woong Kim"
+      ],
+      "biblio": {
+        "volume": "56",
+        "issue": "1",
+        "first_page": "65",
+        "last_page": "73"
+      }
+    },
+    {
+      "title": "Machine Learning Based Water Level Forecasting for Tidal Flood Mitigation in Indonesian Coastal Regions",
+      "year": 2026,
+      "doi": "https://doi.org/10.26714/jodi.v4i1.1167",
+      "source": "Journal Of Data Insights",
+      "cited_by": 0,
+      "oa_status": "hybrid",
+      "oa_url": "https://jurnalnew.unimus.ac.id/index.php/jodi/article/download/1167/1471",
+      "authors": [
+        "Sugiarto Sugiarto",
+        "Riduan Riduan",
+        "Linus Yoseph Wawan Rukmono"
+      ],
+      "biblio": {
+        "volume": "4",
+        "issue": "1",
+        "first_page": "81",
+        "last_page": "89"
+      }
+    },
+    {
+      "title": "Leveraging Machine Learning Flood Forecasting: A Multi-Dimensional Approach to Hydrological Predictive Modeling",
+      "year": 2026,
+      "doi": "https://doi.org/10.3390/w18020192",
+      "source": "Water",
+      "cited_by": 3,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4441/18/2/192/pdf?version=1768206306",
+      "authors": [
+        "Ghazi Al-Rawas",
+        "Mohammad Reza Nikoo",
+        "Nasim Sadra",
+        "Malik Al-Wardy"
+      ],
+      "biblio": {
+        "volume": "18",
+        "issue": "2",
+        "first_page": "192",
+        "last_page": "192"
+      }
+    }
+  ],
+  "era5_indo": [
+    {
+      "title": "Effects of Climate change on temperature and precipitation in the Lake Toba region, Indonesia, based on ERA5-land data with quantile mapping bias correction",
+      "year": 2023,
+      "doi": "https://doi.org/10.1038/s41598-023-29592-y",
+      "source": "Scientific Reports",
+      "cited_by": 69,
+      "oa_status": "gold",
+      "oa_url": "https://www.nature.com/articles/s41598-023-29592-y.pdf",
+      "authors": [
+        "Hendri Irwandi",
+        "Mohammad Syamsu Rosid",
+        "T. Mart"
+      ],
+      "biblio": {
+        "volume": "13",
+        "issue": "1",
+        "first_page": "2542",
+        "last_page": "2542"
+      }
+    },
+    {
+      "title": "Evaluation of ERA5 and MERRA2 reanalyses to estimate solar irradiance using ground observations over Indonesia region",
+      "year": 2020,
+      "doi": "https://doi.org/10.1063/5.0000854",
+      "source": "AIP conference proceedings",
+      "cited_by": 78,
+      "oa_status": "bronze",
+      "oa_url": "https://aip.scitation.org/doi/pdf/10.1063/5.0000854",
+      "authors": [
+        "Yesi Sianturi",
+        "Marjuki",
+        "Kwarti Sartika"
+      ],
+      "biblio": {
+        "volume": "2223",
+        "issue": null,
+        "first_page": "020002",
+        "last_page": "020002"
+      }
+    },
+    {
+      "title": "Evaluating PERSIANN-CDR and ERA5 Precipitation Products: Insights from Bandung Raya",
+      "year": 2025,
+      "doi": "https://doi.org/10.26418/jts.v25i1.90158",
+      "source": "Jurnal Teknik Sipil",
+      "cited_by": 2,
+      "oa_status": "diamond",
+      "oa_url": "https://jurnal.untan.ac.id/index.php/jtsuntan/article/download/90158/pdf",
+      "authors": [
+        "Danurendro Ramadhani Putro",
+        "Obaja Triputera Wijaya"
+      ],
+      "biblio": {
+        "volume": "25",
+        "issue": "1",
+        "first_page": "1623",
+        "last_page": "1633"
+      }
+    },
+    {
+      "title": "Contrasting extreme climate trends across lowland, dry-island, and highland regions of Indonesia using ERA5-Land",
+      "year": 2026,
+      "doi": "https://doi.org/10.12912/27197050/225934",
+      "source": "Ecological Engineering & Environmental Technology",
+      "cited_by": 0,
+      "oa_status": "hybrid",
+      "oa_url": "https://www.ecoeet.com/pdf-225934-143441?filename=Contrasting-extreme-clima.pdf",
+      "authors": [
+        "Sapta Suhardono",
+        "Nirina Nasywa Nurfea",
+        "Atha Ratna Viviani",
+        "Aretha Nasywa Ardhani",
+        "Rafda Khairunnisa"
+      ],
+      "biblio": {
+        "volume": "27",
+        "issue": "9",
+        "first_page": "51",
+        "last_page": "69"
+      }
+    },
+    {
+      "title": "Downscaling, bias correction, and spatial adjustment of extreme tropical cyclone rainfall in ERA5 using deep learning",
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.wace.2024.100724",
+      "source": "Weather and Climate Extremes",
+      "cited_by": 15,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1016/j.wace.2024.100724",
+      "authors": [
+        "Guido Ascenso",
+        "Andrea Ficchì",
+        "Matteo Giuliani",
+        "Enrico Scoccimarro",
+        "Andrea Francesco Castelletti"
+      ],
+      "biblio": {
+        "volume": "46",
+        "issue": null,
+        "first_page": "100724",
+        "last_page": "100724"
+      }
+    }
+  ],
+  "flood_jatim": [
+    {
+      "title": "Assessing Coastal Flood Susceptibility in East Java, Indonesia: Comparison of Statistical Bivariate and Machine Learning Techniques",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/w14233869",
+      "source": "Water",
+      "cited_by": 34,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4441/14/23/3869/pdf?version=1669871738",
+      "authors": [
+        "Entin Hidayah",
+        "Indarto Indarto",
+        "Wei-Koon Lee",
+        "Gusfan Halik",
+        "Biswajeet Pradhan"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": "23",
+        "first_page": "3869",
+        "last_page": "3869"
+      }
+    },
+    {
+      "title": "Prediction of Flood Susceptibility in West Java, Indonesia Based on Geospatial Factor Analysis and Machine Learning Models",
+      "year": 2026,
+      "doi": "https://doi.org/10.7780/kjrs.2026.42.1.10",
+      "source": "대한원격탐사학회지",
+      "cited_by": 1,
+      "oa_status": "diamond",
+      "oa_url": "https://www.kjrs.org/journal/download_pdf.php?doi=10.7780/kjrs.2026.42.1.10",
+      "authors": [
+        "Nanang Dwi Ardi",
+        "Suci Ramayanti",
+        "Afilia Rahima Suwandi",
+        "Chang-Wook Lee",
+        "Lathifa Nur Ramdhania"
+      ],
+      "biblio": {
+        "volume": "42",
+        "issue": "1",
+        "first_page": "143",
+        "last_page": "154"
+      }
+    },
+    {
+      "title": "Flood susceptibility assessment using artificial neural networks in Indonesia",
+      "year": 2021,
+      "doi": "https://doi.org/10.1016/j.aiig.2022.03.002",
+      "source": "Artificial Intelligence in Geosciences",
+      "cited_by": 74,
+      "oa_status": "gold",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S2666544122000090/pdf",
+      "authors": [
+        "Stela Priscillia",
+        "Calogero Schillaci",
+        "Aldo Lipani"
+      ],
+      "biblio": {
+        "volume": "2",
+        "issue": null,
+        "first_page": "215",
+        "last_page": "222"
+      }
+    },
+    {
+      "title": "Evaluation of flood susceptibility prediction based on a resampling method using machine learning",
+      "year": 2023,
+      "doi": "https://doi.org/10.2166/wcc.2023.494",
+      "source": "Journal of Water and Climate Change",
+      "cited_by": 44,
+      "oa_status": "diamond",
+      "oa_url": "https://iwaponline.com/jwcc/article-pdf/14/3/937/1199750/jwc0140937.pdf",
+      "authors": [
+        "Septianto Aldiansyah",
+        "Farida Wardani"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": "3",
+        "first_page": "937",
+        "last_page": "961"
+      }
+    },
+    {
+      "title": "Geospatial Technology Using ANN for Flood Susceptibility Mapping in the Lower Brantas Watershed, East Java, Indonesia",
+      "year": 2026,
+      "doi": "https://doi.org/10.1088/1755-1315/1681/1/012052",
+      "source": "IOP Conference Series Earth and Environmental Science",
+      "cited_by": 0,
+      "oa_status": "diamond",
+      "oa_url": "https://iopscience.iop.org/article/10.1088/1755-1315/1681/1/012052/pdf",
+      "authors": [
+        "Heni Masruroh",
+        "Adip Wahyudi",
+        "Lintang Ronggowulan",
+        "Indriyani Rachman",
+        "Bintang Harfian"
+      ],
+      "biblio": {
+        "volume": "1681",
+        "issue": "1",
+        "first_page": "012052",
+        "last_page": "012052"
+      }
+    }
+  ],
+  "calibration_ml": [
+    {
+      "title": "The Challenge of Machine Learning in Space Weather: Nowcasting and Forecasting",
+      "year": 2019,
+      "doi": "https://doi.org/10.1029/2018sw002061",
+      "source": "Space Weather",
+      "cited_by": 516,
+      "oa_status": "hybrid",
+      "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2018SW002061",
+      "authors": [
+        "Enrico Camporeale"
+      ],
+      "biblio": {
+        "volume": "17",
+        "issue": "8",
+        "first_page": "1166",
+        "last_page": "1207"
+      }
+    },
+    {
+      "title": "Probabilistic weather forecasting with machine learning",
+      "year": 2024,
+      "doi": "https://doi.org/10.1038/s41586-024-08252-9",
+      "source": "Nature",
+      "cited_by": 1474,
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1038/s41586-024-08252-9",
+      "authors": [
+        "Ilan Price",
+        "Álvaro Sánchez‐González",
+        "Ferran Alet",
+        "Tom R. Andersson",
+        "Andrew El-Kadi"
+      ],
+      "biblio": {
+        "volume": "637",
+        "issue": "8044",
+        "first_page": "84",
+        "last_page": "90"
+      }
+    },
+    {
+      "title": "A Survey of Uncertainty Quantification in Machine Learning for Space Weather Prediction",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/geosciences12010027",
+      "source": "Geosciences",
+      "cited_by": 91,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2076-3263/12/1/27/pdf?version=1641794886",
+      "authors": [
+        "Talha Siddique",
+        "Md Shaad Mahmud",
+        "Amy M. Keesee",
+        "Chigomezyo M. Ngwira",
+        "Hyunju Kim Connor"
+      ],
+      "biblio": {
+        "volume": "12",
+        "issue": "1",
+        "first_page": "27",
+        "last_page": "27"
+      }
+    },
+    {
+      "title": "Leveraging transport theory to advance machine learning for weather forecasting",
+      "year": 2026,
+      "doi": "https://doi.org/10.14288/1.0457075",
+      "source": "Open Collections",
+      "cited_by": 0,
+      "oa_status": "green",
+      "oa_url": "https://doi.org/10.14288/1.0457075",
+      "authors": [
+        "Siddharth Rout"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Machine Learning Methods for Weather Forecasting: A Survey",
+      "year": 2025,
+      "doi": "https://doi.org/10.3390/atmos16010082",
+      "source": "Atmosphere",
+      "cited_by": 194,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4433/16/1/82/pdf?version=1736865794",
+      "authors": [
+        "Huijun Zhang",
+        "Yaxin Liu",
+        "Chongyu Zhang",
+        "Ningyun Li"
+      ],
+      "biblio": {
+        "volume": "16",
+        "issue": "1",
+        "first_page": "82",
+        "last_page": "82"
+      }
+    }
+  ],
+  "selective_pred": [
+    {
+      "title": "Uncertainty-Driven Reliability: Selective Prediction and Trustworthy Deployment in Modern Machine Learning",
+      "year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2508.07556",
+      "source": "arXiv",
+      "cited_by": 6,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/2508.07556",
+      "authors": [
+        "Stephan Rabanser"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "The Art of Abstention: Selective Prediction and Error Regularization for Natural Language Processing",
+      "year": 2021,
+      "doi": "https://doi.org/10.18653/v1/2021.acl-long.84",
+      "source": null,
+      "cited_by": 137,
+      "oa_status": "gold",
+      "oa_url": "https://aclanthology.org/2021.acl-long.84.pdf",
+      "authors": [
+        "Ji Xin",
+        "Raphael Tang",
+        "Yaoliang Yu",
+        "Jimmy Lin"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "1040",
+        "last_page": "1051"
+      }
+    },
+    {
+      "title": "Dual-Scale Fuzzy Boundary Abstention for Selective Prototype Classification",
+      "year": 2026,
+      "doi": "https://doi.org/10.54216/jnfs.110201",
+      "source": "Journal of Neutrosophic and Fuzzy Systems",
+      "cited_by": 0,
+      "oa_status": "hybrid",
+      "oa_url": "https://www.americaspg.com/article/4491/pdf/stream",
+      "authors": [
+        "Ajoy Kanti",
+        "Suman"
+      ],
+      "biblio": {
+        "volume": "11",
+        "issue": "2",
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Evidential Rule Learning for Interpretable Classification with Abstention",
+      "year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2608.05859",
+      "source": "arXiv",
+      "cited_by": 1,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/2608.05859",
+      "authors": [
+        "Javier Fumanal-Idocin",
+        "Javier Andreu-Pérez"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Second opinion needed: communicating uncertainty in medical machine learning",
+      "year": 2021,
+      "doi": "https://doi.org/10.1038/s41746-020-00367-3",
+      "source": "npj Digital Medicine",
+      "cited_by": 801,
+      "oa_status": "gold",
+      "oa_url": "https://www.nature.com/articles/s41746-020-00367-3.pdf",
+      "authors": [
+        "Benjamin Kompa",
+        "Jasper Snoek",
+        "Andrew L. Beam"
+      ],
+      "biblio": {
+        "volume": "4",
+        "issue": "1",
+        "first_page": "4",
+        "last_page": "4"
+      }
+    }
+  ],
+  "precip_conformal": [
+    {
+      "title": "Seasonal local rainfall and hydrological forecasting for Limpopo communities – A pragmatic approach",
+      "year": 2022,
+      "doi": "https://doi.org/10.1016/j.cliser.2022.100308",
+      "source": "Climate Services",
+      "cited_by": 8,
+      "oa_status": "gold",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S2405880722000267/pdf",
+      "authors": [
+        "L. Phil Graham",
+        "Lotta Andersson",
+        "Michele L. Warburton Toucher",
+        "J. Jacob Wikner",
+        "Julie Wilk"
+      ],
+      "biblio": {
+        "volume": "27",
+        "issue": null,
+        "first_page": "100308",
+        "last_page": "100308"
+      }
+    },
+    {
+      "title": "Systematic Modeling Errors Undermine the Application of Land Data Assimilation Systems for Hydrological and Weather Forecasting",
+      "year": 2023,
+      "doi": "https://doi.org/10.1175/jhm-d-23-0069.1",
+      "source": "Journal of Hydrometeorology",
+      "cited_by": 22,
+      "oa_status": "bronze",
+      "oa_url": "https://journals.ametsoc.org/downloadpdf/view/journals/hydr/25/1/JHM-D-23-0069.1.pdf",
+      "authors": [
+        "Wade T. Crow",
+        "Hyunglok Kim",
+        "Sujay V. Kumar"
+      ],
+      "biblio": {
+        "volume": "25",
+        "issue": "1",
+        "first_page": "3",
+        "last_page": "26"
+      }
+    },
+    {
+      "title": "Comprehensive Evaluation of the IFloodS Radar Rainfall Products for Hydrologic Applications",
+      "year": 2018,
+      "doi": "https://doi.org/10.1175/jhm-d-18-0080.1",
+      "source": "Journal of Hydrometeorology",
+      "cited_by": 52,
+      "oa_status": "bronze",
+      "oa_url": "https://journals.ametsoc.org/downloadpdf/journals/hydr/19/11/jhm-d-18-0080_1.pdf",
+      "authors": [
+        "Bong‐Chul Seo",
+        "Witold F. Krajewski",
+        "Felipe Quintero",
+        "Mohamed ElSaadani",
+        "Radosław Goska"
+      ],
+      "biblio": {
+        "volume": "19",
+        "issue": "11",
+        "first_page": "1793",
+        "last_page": "1813"
+      }
+    },
+    {
+      "title": "The Use of Weather Research and Forecasting Model to Predict Rainfall in Tropical Peatland: 1. Model Parameterization",
+      "year": 2021,
+      "doi": "https://doi.org/10.29244/j.agromet.35.1.49-59",
+      "source": "Agromet",
+      "cited_by": 12,
+      "oa_status": "diamond",
+      "oa_url": "https://journal.ipb.ac.id/index.php/agromet/article/download/35253/21885",
+      "authors": [
+        "Alfi Rizky Sanusi",
+        "Muh Taufik",
+        "I Putu Santikayasa"
+      ],
+      "biblio": {
+        "volume": "35",
+        "issue": "1",
+        "first_page": "49",
+        "last_page": "59"
+      }
+    },
+    {
+      "title": "Uncertainty estimation with deep learning for rainfall–runoff modeling",
+      "year": 2022,
+      "doi": "https://doi.org/10.5194/hess-26-1673-2022",
+      "source": "Hydrology and earth system sciences",
+      "cited_by": 378,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.5194/hess-26-1673-2022",
+      "authors": [
+        "Daniel Klotz",
+        "Frederik Kratzert",
+        "Martin Gauch",
+        "Alden Keefe Sampson",
+        "J. Brandstetter"
+      ],
+      "biblio": {
+        "volume": "26",
+        "issue": "6",
+        "first_page": "1673",
+        "last_page": "1693"
+      }
+    }
+  ],
+  "enso_java": [
+    {
+      "title": "ENSO and IOD Influence on Extreme Rainfall in Indonesia: Historical and Future Analysis",
+      "year": 2024,
+      "doi": "https://doi.org/10.29244/j.agromet.38.2.78-87",
+      "source": "Agromet",
+      "cited_by": 22,
+      "oa_status": "diamond",
+      "oa_url": "https://journal.ipb.ac.id/index.php/agromet/article/download/59389/29596",
+      "authors": [
+        "Risyda Hanifa",
+        "Joko Wiratmo"
+      ],
+      "biblio": {
+        "volume": "38",
+        "issue": "2",
+        "first_page": "78",
+        "last_page": "87"
+      }
+    },
+    {
+      "title": "Rainfall Extremes In Northern And Southern Central Java Coasts: Comparative Study Of ENSO And IOD Influences",
+      "year": 2025,
+      "doi": "https://doi.org/10.22236/jgel.v9i2.17934",
+      "source": "Jurnal Geografi Edukasi dan Lingkungan (JGEL)",
+      "cited_by": 1,
+      "oa_status": "diamond",
+      "oa_url": "https://journal.uhamka.ac.id/index.php/jgel/article/download/17934/5637",
+      "authors": [
+        "Imawan Mashuri",
+        "Muhammad Labieb Muzakkie",
+        "Duo Rahman Abdilah",
+        "Salsabila Nurul Izzah",
+        "Giarno Giarno"
+      ],
+      "biblio": {
+        "volume": "9",
+        "issue": "2",
+        "first_page": "370",
+        "last_page": "386"
+      }
+    },
+    {
+      "title": "Spatiotemporal Analysis on the Teleconnection of ENSO and IOD to the Stream Flow Regimes in Java, Indonesia",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/w14020168",
+      "source": "Water",
+      "cited_by": 11,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4441/14/2/168/pdf?version=1641863901",
+      "authors": [
+        "Adam Rus Nugroho",
+        "Ichiro Tamagawa",
+        "Morihiro HARADA"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": "2",
+        "first_page": "168",
+        "last_page": "168"
+      }
+    },
+    {
+      "title": "The Influence of ENSO and IOD During Mesoscale Convective Complex (MCC) to Rainfall in Indonesia",
+      "year": 2019,
+      "doi": "https://doi.org/10.1088/1755-1315/303/1/012006",
+      "source": "IOP Conference Series Earth and Environmental Science",
+      "cited_by": 3,
+      "oa_status": "diamond",
+      "oa_url": "https://iopscience.iop.org/article/10.1088/1755-1315/303/1/012006/pdf",
+      "authors": [
+        "Shailla Rustiana",
+        "Trismidianto",
+        "Haries Satyawardhana"
+      ],
+      "biblio": {
+        "volume": "303",
+        "issue": "1",
+        "first_page": "012006",
+        "last_page": "012006"
+      }
+    },
+    {
+      "title": "ENSO AND IOD IMPACT ANALYSIS OF EXTREME CLIMATE CONDITION IN PAPUA, INDONESIA",
+      "year": 2023,
+      "doi": "https://doi.org/10.21163/gt_2024.191.01",
+      "source": "Geographia Technica",
+      "cited_by": 8,
+      "oa_status": "diamond",
+      "oa_url": "https://technicalgeography.org/pdf/1_2024/01_nurdiati.pdf",
+      "authors": [
+        "Sri Nurdiati",
+        "Fahren Bukhari",
+        "Ardhasena Sopaheluwakan",
+        "Pandu Septiawan",
+        "Vicho HUTAPEA"
+      ],
+      "biblio": {
+        "volume": "19",
+        "issue": "1/2024",
+        "first_page": "1",
+        "last_page": "18"
+      }
+    }
+  ],
+  "early_warning_ai": [
+    {
+      "title": "Challenges and Technical Advances in Flood Early Warning Systems (FEWSs)",
+      "year": 2020,
+      "doi": "https://doi.org/10.5772/intechopen.93069",
+      "source": "IntechOpen eBooks",
+      "cited_by": 72,
+      "oa_status": "diamond",
+      "oa_url": "https://www.intechopen.com/citation-pdf-url/72571",
+      "authors": [
+        "Duminda Perera",
+        "Ousmane Seidou",
+        "Jetal Agnihotri",
+        "Hamid Mehmood",
+        "Mohamed Rasmy"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Global prediction of extreme floods in ungauged watersheds",
+      "year": 2024,
+      "doi": "https://doi.org/10.1038/s41586-024-07145-1",
+      "source": "Nature",
+      "cited_by": 699,
+      "oa_status": "hybrid",
+      "oa_url": "https://www.nature.com/articles/s41586-024-07145-1.pdf",
+      "authors": [
+        "Grey Nearing",
+        "Déborah Cohen",
+        "Vusumuzi Dube",
+        "Martin Gauch",
+        "Oren Gilon"
+      ],
+      "biblio": {
+        "volume": "627",
+        "issue": "8004",
+        "first_page": "559",
+        "last_page": "563"
+      }
+    },
+    {
+      "title": "Early warning of complex climate risk with integrated artificial intelligence",
+      "year": 2025,
+      "doi": "https://doi.org/10.1038/s41467-025-57640-w",
+      "source": "Nature Communications",
+      "cited_by": 249,
+      "oa_status": "gold",
+      "oa_url": "https://www.nature.com/articles/s41467-025-57640-w.pdf",
+      "authors": [
+        "Markus Reichstein",
+        "Vitus Benson",
+        "Jan Blunk",
+        "Gustau Camps‐Valls",
+        "Felix Creutzig"
+      ],
+      "biblio": {
+        "volume": "16",
+        "issue": "1",
+        "first_page": "2564",
+        "last_page": "2564"
+      }
+    },
+    {
+      "title": "Evolution of Flood Prediction and Forecasting Models for Flood Early Warning Systems: A Scoping Review",
+      "year": 2024,
+      "doi": "https://doi.org/10.3390/w16131763",
+      "source": "Water",
+      "cited_by": 113,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4441/16/13/1763/pdf?version=1718961650",
+      "authors": [
+        "Nicholas Byaruhanga",
+        "Daniel Kibirige",
+        "Shaeden Gokool",
+        "Glen Mkhonta"
+      ],
+      "biblio": {
+        "volume": "16",
+        "issue": "13",
+        "first_page": "1763",
+        "last_page": "1763"
+      }
+    },
+    {
+      "title": "Artificial Intelligence for Urban Flood Early Warning: A Review of Recent Advances",
+      "year": 2026,
+      "doi": "https://doi.org/10.54097/52fq6a62",
+      "source": "Frontiers in Computing and Intelligent Systems",
+      "cited_by": 0,
+      "oa_status": "diamond",
+      "oa_url": "https://drpress.org/ojs/index.php/fcis/article/download/36067/35223",
+      "authors": [
+        "Fanghao Liu"
+      ],
+      "biblio": {
+        "volume": "18",
+        "issue": "1",
+        "first_page": "131",
+        "last_page": "137"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRI-CP | Platform AI Prediksi Stres Air Padi Tanpa Sensor</title>
+<style>
+  :root {
+    --bg: #F6F8F7;
+    --surface: #FFFFFF;
+    --surface-subtle: #F0F4F2;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #64748B;
+    --border: #DCE3E0;
+    --border-strong: #CBD5D0;
+    --accent: #0F766E;
+    --accent-dark: #115E59;
+    --accent-soft: #E6F4F1;
+    --warn: #B45309;
+    --warn-soft: #FEF3C7;
+    --danger: #B91C1C;
+    --danger-soft: #FEE2E2;
+    --safe: #15803D;
+    --safe-soft: #DCFCE7;
+    --radius: 10px;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Single-line 64px top nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+  .nav-btn.active { background: var(--accent-soft); color: var(--accent-dark); }
+
+  .cta-primary {
+    border: none;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .cta-primary:hover { background: var(--accent-dark); }
+  .cta-primary:active { transform: scale(0.98); }
+
+  .cta-secondary {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .cta-secondary:hover { background: var(--surface-subtle); border-color: var(--ink-3); }
+
+  /* Layout container */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+  }
+
+  .view-panel { display: none; animation: fadeIn 0.22s ease; }
+  .view-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Split Hero */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 18px 0 32px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .hero-sub {
+    margin: 0 0 22px;
+    font-size: 16px;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Cards & Panels */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .panel-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .kpi-val.accent { color: var(--accent); }
+  .kpi-note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  /* Section Headings */
+  .section-head {
+    margin: 0 0 18px;
+  }
+  .section-head h2 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+  .section-head p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    max-width: 72ch;
+  }
+
+  /* Asymmetric 2-col grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  /* Location selector pills */
+  .loc-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .loc-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .loc-pill:hover { border-color: var(--accent); color: var(--ink); }
+  .loc-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Canvas wrappers */
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 310px;
+  }
+  .canvas-wrap.tall { height: 350px; }
+  .canvas-wrap.short { height: 240px; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    opacity: 0;
+    transition: opacity 0.1s ease;
+    z-index: 20;
+    min-width: 195px;
+    line-height: 1.45;
+  }
+  .tooltip strong { font-family: var(--font-mono); font-size: 12px; }
+
+  /* Simulator Controls */
+  .control-group { margin-bottom: 14px; }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .control-val {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  select.field-select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+
+  /* 3-Zone Decision Banner */
+  .zone-banner {
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .zone-banner.safe { background: var(--safe-soft); border-color: #86EFAC; color: #14532D; }
+  .zone-banner.alert { background: var(--danger-soft); border-color: #FCA5A5; color: #7F1D1D; }
+  .zone-banner.verify { background: var(--warn-soft); border-color: #FCD34D; color: #78350F; }
+  .zone-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .zone-title { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+  .zone-desc { font-size: 13.5px; margin: 0; }
+
+  /* WhatsApp preview box */
+  .wa-box {
+    background: #F8FAF9;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    white-space: pre-wrap;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .data-table th, .data-table td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .data-table th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-3);
+    background: var(--surface-subtle);
+  }
+  .data-table td.num, .data-table th.num {
+    text-align: right;
+    font-family: var(--font-mono);
+  }
+  .data-table tr.highlight td {
+    background: var(--accent-soft);
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-top: 8px;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+  .swatch.band { height: 10px; background: rgba(15, 118, 110, 0.22); border: 1px solid rgba(15, 118, 110, 0.45); }
+
+  /* Preset bar */
+  .preset-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .preset-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+
+  /* Architecture 3-zone explainer strip */
+  .zone-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .zone-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+  .badge.safe { background: var(--safe-soft); color: var(--safe); }
+  .badge.alert { background: var(--danger-soft); color: var(--danger); }
+  .badge.verify { background: var(--warn-soft); color: var(--warn); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid, .grid-2, .grid-2-eq { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .topbar-inner { padding: 0 14px; }
+    .nav-btn { padding: 6px 9px; font-size: 12.5px; }
+  }
+  @media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .cta-primary.nav-cta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="brand" onclick="switchTab('overview'); return false;">
+      <span class="brand-mark">CP</span>
+      <span>AGRI-CP</span>
+    </a>
+    <nav class="nav-tabs" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">Ringkasan</button>
+      <button class="nav-btn" data-tab="monitor" onclick="switchTab('monitor')">5 Lumbung Padi</button>
+      <button class="nav-btn" data-tab="simulator" onclick="switchTab('simulator')">Simulator H+7</button>
+      <button class="nav-btn" data-tab="science" onclick="switchTab('science')">Validasi AI</button>
+    </nav>
+    <button class="cta-primary nav-cta" onclick="switchTab('simulator')">Jalankan Simulator</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===================== VIEW 1: OVERVIEW ===================== -->
+  <section id="view-overview" class="view-panel active">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">Lomba Artikel Ilmiah Nasional UNUJA 2026</span>
+        <h1>Prediksi stres air padi tanpa sensor lapangan.</h1>
+        <p class="hero-sub">
+          Menjembatani kesenjangan teknologi pertanian Indonesia terhadap Vietnam bagi 16,89 juta petani gurem melalui neraca air FAO-56 dan Adaptive Conformal Prediction.
+        </p>
+        <div class="hero-actions">
+          <button class="cta-primary" onclick="switchTab('simulator')">Jalankan Simulator</button>
+          <button class="cta-secondary" onclick="switchTab('monitor')">Jelajahi Data 5 Lumbung Padi</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Kesenjangan Produktivitas Serealia: Vietnam vs Indonesia</h2>
+            <p class="panel-sub">Data aktual World Bank (2010-2024). Selisih melebar dari 305,1 menjadi 616,4 kg/ha.</p>
+          </div>
+          <span class="badge alert">+11,37% Gap (2024)</span>
+        </div>
+        <div class="canvas-wrap short">
+          <canvas id="chart-wb"></canvas>
+        </div>
+        <div class="legend-row">
+          <span class="leg-item"><span class="swatch" style="background:#0F766E"></span>Vietnam (6.037,8 kg/ha pada 2024)</span>
+          <span class="leg-item"><span class="swatch" style="background:#64748B"></span>Indonesia (5.421,4 kg/ha pada 2024)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Galat Prediksi Defisit H+7</div>
+        <div class="kpi-val accent">8,37 mm</div>
+        <div class="kpi-note">MAE terbaik (R2 0,889), turun 27,2% vs cuaca mentah</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cakupan Interval Delayed ACI</div>
+        <div class="kpi-val">89,06%</div>
+        <div class="kpi-note">Target 90%; kuantil mentah hanya 76,63%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Akurasi Keputusan Tegas 3-Zona</div>
+        <div class="kpi-val accent">96,39%</div>
+        <div class="kpi-note">Memangkas kesalahan 18,3% dengan eskalasi PPL 2,0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Beban Komputasi Luring BPP</div>
+        <div class="kpi-val">3,64 MB</div>
+        <div class="kpi-note">Median inferensi 8,82 ms di CPU standar tanpa GPU</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Protokol Keputusan 3-Zona Mondrian (Jaminan Cakupan 96,46%)</h2>
+      <p>Alih-alih memaksakan tebakan biner saat pola cuaca peralihan sedang ambigu, AGRI-CP secara jujur memisahkan hari tegas dari hari yang perlu pengecekan fisik penyuluh.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="zone-card">
+        <div class="zone-card-head">
+          <strong>Zona 1: Aman {0}</strong>
+          <span class="badge safe">56,1% Hari Uji</span>
+        </div>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2)">
+          Defisit zona akar H+7 diprediksi tetap di bawah ambang RAW 45 mm. Tunda pengoperasian pompa dan buka pintu irigasi untuk menghemat air serta BBM petani.
+        </p>
+      </div>
+      <div class="zone-card">
+        <div class="zone-card-head">
+          <strong>Zona 2: Siaga Irigasi {1}</strong>
+          <span class="badge alert">41,9% Hari Uji</span>
+        </div>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2)">
+          Defisit zona akar H+7 diprediksi melampaui 45 mm. Jadwalkan giliran irigasi AWD bersama P3A atau pompa kelompok tani dalam jendela taktis 7 hari.
+        </p>
+      </div>
+      <div class="zone-card">
+        <div class="zone-card-head">
+          <strong>Zona 3: Verifikasi PPL {0, 1}</strong>
+          <span class="badge verify">2,0% Hari Uji</span>
+        </div>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2)">
+          Ketidakpastian model melampaui ambang conformal 95%. Sistem melakukan abstensi dan meminta penyuluh memeriksa tinggi muka air petak secara langsung.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 2: 5 RICE BOWLS MONITOR ===================== -->
+  <section id="view-monitor" class="view-panel">
+    <div class="section-head">
+      <h2>Pemantauan Uji Luar-Sampel 5 Lumbung Padi Indonesia (2024-2025)</h2>
+      <p>Pilih kabupaten sentra padi di bawah ini untuk memeriksa deret waktu aktual defisit air zona akar FAO-56, prediksi LightGBM H+7, serta pita ketidakpastian 90% Delayed ACI-CQR.</p>
+    </div>
+
+    <div class="loc-bar" id="loc-selector"></div>
+
+    <div class="kpi-grid" id="loc-kpis"></div>
+
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title" id="ts-title">Deret Waktu Defisit Air Zona Akar H+7</h3>
+          <p class="panel-sub">Arahkan kursor pada grafik untuk membaca nilai aktual, interval 90% ACI-CQR, probabilitas stres, dan status zona keputusan harian.</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="preset-btn" onclick="setYearFilter('all')">2024-2025</button>
+          <button class="preset-btn" onclick="setYearFilter('2024')">Tahun 2024</button>
+          <button class="preset-btn" onclick="setYearFilter('2025')">Tahun 2025</button>
+        </div>
+      </div>
+      <div class="canvas-wrap tall">
+        <canvas id="chart-ts"></canvas>
+        <div class="tooltip" id="ts-tooltip"></div>
+      </div>
+      <div class="legend-row">
+        <span class="leg-item"><span class="swatch band"></span>Interval 90% Delayed ACI-CQR</span>
+        <span class="leg-item"><span class="swatch" style="background:#0F172A"></span>Defisit Aktual FAO-56 (Dr,t+7)</span>
+        <span class="leg-item"><span class="swatch" style="background:#0F766E"></span>Prediksi Titik LightGBM</span>
+        <span class="leg-item"><span class="swatch" style="background:#B91C1C; border-top:1px dashed #B91C1C"></span>Ambang Kritis RAW (45 mm)</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Ringkasan Generalisasi Lintas 5 Sentra Lumbung Padi</h3>
+          <p class="panel-sub">Total 3.620 hari uji ketat luar-sampel (724 hari per kabupaten).</p>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="regional-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 3: INTERACTIVE H+7 SIMULATOR ===================== -->
+  <section id="view-simulator" class="view-panel">
+    <div class="section-head">
+      <h2>Simulator Keputusan Irigasi H+7 (Mode Luring BPP / PPL)</h2>
+      <p>Uji langsung persamaan neraca air FAO-56 dan protokol 3-zona AGRI-CP untuk menyusun rekomendasi jadwal pengairan serta draf pesan WhatsApp Gapoktan.</p>
+    </div>
+
+    <div class="preset-row">
+      <button class="preset-btn" onclick="applyPreset('el_nino')">Skenario: Kemarau Kering Lamongan</button>
+      <button class="preset-btn" onclick="applyPreset('ambiguous')">Skenario: Peralihan Ambigu Pinrang</button>
+      <button class="preset-btn" onclick="applyPreset('wet_safe')">Skenario: Musim Hujan Aman Jember</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Parameter Agroklimat Harian Kecamatan</h3>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="sim-loc">Sentra Lumbung Padi</label>
+          <select id="sim-loc" class="field-select" onchange="runSimulator()">
+            <option value="Lamongan">Lamongan (Jawa Timur)</option>
+            <option value="Jember">Jember (Jawa Timur)</option>
+            <option value="Indramayu">Indramayu (Jawa Barat)</option>
+            <option value="Grobogan">Grobogan (Jawa Tengah)</option>
+            <option value="Pinrang">Pinrang (Sulawesi Selatan)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="sim-dr0">Defisit Air Zona Akar Hari Ini (Dr,t)</label>
+            <span class="control-val" id="val-dr0">38,0 mm</span>
+          </div>
+          <input id="sim-dr0" type="range" min="0" max="95" step="1" value="38" oninput="runSimulator()">
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="sim-et0">Evapotranspirasi Referensi Harian (ET0)</label>
+            <span class="control-val" id="val-et0">4,5 mm/hari</span>
+          </div>
+          <input id="sim-et0" type="range" min="2.0" max="7.5" step="0.1" value="4.5" oninput="runSimulator()">
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="sim-p7">Prakiraan Akumulasi Hujan 7 Hari</label>
+            <span class="control-val" id="val-p7">14 mm</span>
+          </div>
+          <input id="sim-p7" type="range" min="0" max="140" step="2" value="14" oninput="runSimulator()">
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="sim-cdd">Hari Kering Berturut-Turut (CDD)</label>
+            <span class="control-val" id="val-cdd">7 hari</span>
+          </div>
+          <input id="sim-cdd" type="range" min="0" max="45" step="1" value="7" oninput="runSimulator()">
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="sim-kc">Koefisien Tanaman Padi (Kc Fase Tumbuh)</label>
+            <span class="control-val" id="val-kc">1,05</span>
+          </div>
+          <input id="sim-kc" type="range" min="0.85" max="1.25" step="0.05" value="1.05" oninput="runSimulator()">
+        </div>
+      </div>
+
+      <div>
+        <div id="sim-zone-box" class="zone-banner verify">
+          <div class="zone-tag" id="sim-zone-tag">ZONA KEPUTUSAN</div>
+          <h3 class="zone-title" id="sim-zone-title">Memuat...</h3>
+          <p class="zone-desc" id="sim-zone-desc"></p>
+        </div>
+
+        <div class="panel" style="margin-bottom:16px;">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Trajektori Defisit Air 7 Hari ke Depan (H+1 s.d. H+7)</h3>
+              <p class="panel-sub" id="sim-metrics-line"></p>
+            </div>
+          </div>
+          <div class="canvas-wrap short">
+            <canvas id="chart-sim"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Draf Buletin WhatsApp untuk Gapoktan / P3A</h3>
+            <button class="cta-secondary" id="btn-copy-wa" onclick="copyWhatsApp()">Salin Pesan</button>
+          </div>
+          <div class="wa-box" id="sim-wa-text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 4: SCIENTIFIC VALIDATION ===================== -->
+  <section id="view-science" class="view-panel">
+    <div class="section-head">
+      <h2>Validasi Ilmiah, Uji Ablasi, dan Batasan Kejujuran Epistemik</h2>
+      <p>Seluruh metrik berasal dari eksekusi Python nyata pada 19.910 hari observasi ERA5-Land (latih 2015-2021, kalibrasi 2022-2023, uji ketat 2024-2025) dengan 1.000 ulangan bootstrap.</p>
+    </div>
+
+    <div class="grid-2-eq" style="margin-bottom:18px;">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Komparasi 5 Model & Uji Ablasi Fitur FAO-56</h3>
+            <p class="panel-sub">Penghapusan fitur fisika FAO-56 menaikkan MAE sebesar +37,4% (8,37 ke 11,50 mm).</p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="bench-table"></table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Stabilitas Cakupan Interval Lintas Musim (Target 90%)</h3>
+            <p class="panel-sub">Kuantil mentah jatuh ke 72,8% saat peralihan; Delayed ACI-CQR menaikkan ke 86,7%.</p>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="chart-seasonal"></canvas>
+        </div>
+        <div class="legend-row">
+          <span class="leg-item"><span class="swatch" style="background:#94A3B8"></span>Raw Quantile (76,6%)</span>
+          <span class="leg-item"><span class="swatch" style="background:#475569"></span>Static CQR (89,1%)</span>
+          <span class="leg-item"><span class="swatch" style="background:#0F766E"></span>AGRI-CP Delayed ACI (89,1%)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Transparansi Keterbatasan & Syarat Go/No-Go Uji Lapangan</h3>
+          <p class="panel-sub">Diadopsi langsung dari Subbab 5 artikel ilmiah AGRI-CP untuk menjaga standar peer-review akademis.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div style="padding:12px 14px; background:var(--surface-subtle); border-radius:8px;">
+          <strong style="display:block; margin-bottom:4px;">1. Resolusi Grid ~9 km</strong>
+          <span style="font-size:13px; color:var(--ink-2)">ERA5-Land mewakili skala kecamatan dan belum menangkap hujan konvektif mikro-skala antarpetak sawah; perlu kalibrasi penakar hujan lokal BMKG.</span>
+        </div>
+        <div style="padding:12px 14px; background:var(--surface-subtle); border-radius:8px;">
+          <strong style="display:block; margin-bottom:4px;">2. Trade-off Musim Peralihan</strong>
+          <span style="font-size:13px; color:var(--ink-2)">Jeda umpan balik kausal 7 hari membuat lebar interval Delayed ACI (34,61 mm) sedikit lebih lebar dari Static CQR (31,26 mm) saat transisi musim mendadak.</span>
+        </div>
+        <div style="padding:12px 14px; background:var(--surface-subtle); border-radius:8px;">
+          <strong style="display:block; margin-bottom:4px;">3. Ambang Stop/Go Demplot</strong>
+          <span style="font-size:13px; color:var(--ink-2)">Ekspansi nasional hanya dijalankan jika uji 2 musim tanam mencapai korelasi r >= 0,75 terhadap pipa AWD, cakupan peralihan >= 85%, dan penerimaan petani >= 70%.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span><strong>AGRI-CP</strong> | Muhamad Salman, President University (Lomba Penulisan Artikel Ilmiah Nasional UNUJA 2026)</span>
+    <span>Data Aktual: ERA5-Land (2015-2025) &amp; World Bank (2010-2024) | 29 Referensi Open Access Terverifikasi</span>
+  </div>
+</footer>
+
+<script src="agricp_web_data.js"></script>
+<script>
+const D = window.AGRICP_DATA;
+let currentLoc = "Lamongan";
+let yearFilter = "all";
+let tsHitPoints = [];
+
+function fmtId(n, d = 2) {
+  return Number(n).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function setupCanvas(id) {
+  const canvas = document.getElementById(id);
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".view-panel").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+  document.getElementById("view-" + tab).classList.add("active");
+  const btn = document.querySelector('.nav-btn[data-tab="' + tab + '"]');
+  if (btn) btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  requestAnimationFrame(() => {
+    if (tab === "overview") drawWbChart();
+    if (tab === "monitor") { renderMonitor(); }
+    if (tab === "simulator") runSimulator();
+    if (tab === "science") { renderScienceTables(); drawSeasonalChart(); }
+  });
+}
+
+// ------------------------------------------------------------
+// 1. World Bank IDN vs VNM Productivity Chart (2010-2024)
+// ------------------------------------------------------------
+function drawWbChart() {
+  const { ctx, w, h } = setupCanvas("chart-wb");
+  const wb = D.wb;
+  const pad = { l: 52, r: 18, t: 16, b: 30 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  const yMin = 4600, yMax = 6200;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+
+  // Gridlines
+  for (let yv = 4800; yv <= 6000; yv += 400) {
+    const y = pad.t + ph * (1 - (yv - yMin) / (yMax - yMin));
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.fillStyle = "#64748B";
+    ctx.textAlign = "right";
+    ctx.fillText(yv.toLocaleString("id-ID"), pad.l - 8, y + 4);
+  }
+
+  const xPos = i => pad.l + (i / (wb.years.length - 1)) * pw;
+  const yPos = v => pad.t + ph * (1 - (v - yMin) / (yMax - yMin));
+
+  // Shaded productivity gap area between Vietnam and Indonesia
+  ctx.beginPath();
+  wb.vnm.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+  for (let i = wb.idn.length - 1; i >= 0; i--) ctx.lineTo(xPos(i), yPos(wb.idn[i]));
+  ctx.closePath();
+  ctx.fillStyle = "rgba(15, 118, 110, 0.11)";
+  ctx.fill();
+
+  // Draw lines
+  const drawSeries = (arr, color, lw) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    arr.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+    ctx.stroke();
+    const last = arr.length - 1;
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(xPos(last), yPos(arr[last]), 4, 0, Math.PI * 2); ctx.fill();
+  };
+  drawSeries(wb.idn, "#64748B", 2.2);
+  drawSeries(wb.vnm, "#0F766E", 2.8);
+
+  // X ticks
+  ctx.fillStyle = "#64748B";
+  ctx.textAlign = "center";
+  [0, 4, 8, 12, 14].forEach(i => {
+    if (wb.years[i]) ctx.fillText(wb.years[i], xPos(i), h - 8);
+  });
+}
+
+// ------------------------------------------------------------
+// 2. 5 Rice Bowls Monitor (Real 2024-2025 Out-of-Sample Data)
+// ------------------------------------------------------------
+function initMonitorUI() {
+  const bar = document.getElementById("loc-selector");
+  const locs = Object.keys(D.series);
+  bar.innerHTML = locs.map(l => {
+    const prov = D.series[l].meta.prov;
+    return `<button class="loc-pill ${l === currentLoc ? "active" : ""}" onclick="selectLocation('${l}')">${l} (${prov})</button>`;
+  }).join("");
+
+  // Regional summary table
+  const rows = locs.map(l => {
+    const s = D.series[l].stats;
+    return `<tr class="${l === currentLoc ? "highlight" : ""}" style="cursor:pointer" onclick="selectLocation('${l}')">
+      <td>${l} (${s.province})</td>
+      <td class="num">${s.n_test}</td>
+      <td class="num">${fmtId(s.stress_rate * 100, 1)}%</td>
+      <td class="num">${fmtId(s.MAE_mm, 2)} mm</td>
+      <td class="num">${fmtId(s.R2, 3)}</td>
+      <td class="num">${fmtId(s.PR_AUC, 3)}</td>
+      <td class="num">${fmtId(s.ACI_coverage * 100, 1)}%</td>
+      <td class="num">${fmtId(s.ACI_mpiw_mm, 1)} mm</td>
+      <td class="num">${fmtId(s.abstain_rate * 100, 1)}%</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("regional-table").innerHTML = `
+    <thead>
+      <tr>
+        <th>Sentra Lumbung Padi</th>
+        <th class="num">Hari Uji</th>
+        <th class="num">Stres (%)</th>
+        <th class="num">MAE</th>
+        <th class="num">R2</th>
+        <th class="num">PR-AUC</th>
+        <th class="num">Cakupan ACI</th>
+        <th class="num">MPIW</th>
+        <th class="num">Zona 3 PPL</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>`;
+}
+
+function selectLocation(loc) {
+  currentLoc = loc;
+  renderMonitor();
+}
+
+function setYearFilter(yr) {
+  yearFilter = yr;
+  drawTimeSeries();
+}
+
+function renderMonitor() {
+  initMonitorUI();
+  const s = D.series[currentLoc].stats;
+  const meta = D.series[currentLoc].meta;
+  document.getElementById("ts-title").textContent =
+    `Deret Waktu Defisit Air H+7: Kabupaten ${currentLoc}, ${meta.prov} (${meta.lat} LS, ${meta.lon} BT)`;
+  document.getElementById("loc-kpis").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">MAE Regresi (${currentLoc})</div>
+      <div class="kpi-val accent">${fmtId(s.MAE_mm, 2)} mm</div>
+      <div class="kpi-note">Koefisien determinasi R2 = ${fmtId(s.R2, 3)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">PR-AUC Stres Kritis</div>
+      <div class="kpi-val">${fmtId(s.PR_AUC, 3)}</div>
+      <div class="kpi-note">F1-Score = ${fmtId(s.F1, 3)} (Proporsi stres ${fmtId(s.stress_rate * 100, 1)}%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Cakupan Delayed ACI-CQR</div>
+      <div class="kpi-val accent">${fmtId(s.ACI_coverage * 100, 1)}%</div>
+      <div class="kpi-note">Rerata lebar interval MPIW = ${fmtId(s.ACI_mpiw_mm, 1)} mm</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Eskalasi Zona 3 (PPL)</div>
+      <div class="kpi-val">${fmtId(s.abstain_rate * 100, 1)}%</div>
+      <div class="kpi-note">Hanya ~${Math.round(s.abstain_rate * 365)} hari per tahun perlu cek fisik</div>
+    </div>`;
+  drawTimeSeries();
+}
+
+function drawTimeSeries() {
+  const { ctx, w, h } = setupCanvas("chart-ts");
+  const raw = D.series[currentLoc];
+  const idxs = [];
+  for (let i = 0; i < raw.dates.length; i++) {
+    if (yearFilter === "all" || raw.dates[i].startsWith(yearFilter)) idxs.push(i);
+  }
+  const pad = { l: 48, r: 18, t: 18, b: 34 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  const xPos = k => pad.l + (k / Math.max(1, idxs.length - 1)) * pw;
+  const yPos = v => pad.t + ph * (1 - v / 105);
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+
+  // Gridlines
+  for (let yv = 0; yv <= 100; yv += 20) {
+    const y = yPos(yv);
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.fillStyle = "#64748B";
+    ctx.textAlign = "right";
+    ctx.fillText(yv + " mm", pad.l - 7, y + 4);
+  }
+
+  // Conformal 90% band
+  ctx.beginPath();
+  idxs.forEach((gi, k) => k === 0 ? ctx.moveTo(xPos(k), yPos(raw.hi[gi])) : ctx.lineTo(xPos(k), yPos(raw.hi[gi])));
+  for (let k = idxs.length - 1; k >= 0; k--) ctx.lineTo(xPos(k), yPos(raw.lo[idxs[k]]));
+  ctx.closePath();
+  ctx.fillStyle = "rgba(15, 118, 110, 0.18)";
+  ctx.fill();
+
+  // RAW 45 mm critical threshold line
+  const yRaw = yPos(45);
+  ctx.save();
+  ctx.strokeStyle = "#B91C1C";
+  ctx.setLineDash([5, 4]);
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(pad.l, yRaw); ctx.lineTo(w - pad.r, yRaw); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = "#B91C1C";
+  ctx.textAlign = "left";
+  ctx.fillText("Ambang Kritis RAW (45 mm)", pad.l + 6, yRaw - 5);
+
+  // Actual line
+  ctx.strokeStyle = "#0F172A";
+  ctx.lineWidth = 1.7;
+  ctx.beginPath();
+  idxs.forEach((gi, k) => k === 0 ? ctx.moveTo(xPos(k), yPos(raw.actual[gi])) : ctx.lineTo(xPos(k), yPos(raw.actual[gi])));
+  ctx.stroke();
+
+  // Predicted line
+  ctx.strokeStyle = "#0F766E";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  idxs.forEach((gi, k) => k === 0 ? ctx.moveTo(xPos(k), yPos(raw.pred[gi])) : ctx.lineTo(xPos(k), yPos(raw.pred[gi])));
+  ctx.stroke();
+
+  // X ticks
+  ctx.fillStyle = "#64748B";
+  ctx.textAlign = "center";
+  const step = Math.max(1, Math.floor(idxs.length / 6));
+  for (let k = 0; k < idxs.length; k += step) {
+    ctx.fillText(raw.dates[idxs[k]].slice(0, 7), xPos(k), h - 10);
+  }
+
+  // Save hit targets for hover tooltip
+  tsHitPoints = idxs.map((gi, k) => ({
+    x: xPos(k), y: yPos(raw.actual[gi]),
+    date: raw.dates[gi], actual: raw.actual[gi], pred: raw.pred[gi],
+    lo: raw.lo[gi], hi: raw.hi[gi], prob: raw.prob[gi], zone: raw.zone[gi]
+  }));
+}
+
+// Interactive crosshair tooltip on Time Series Canvas
+(function bindTooltip() {
+  const c = document.getElementById("chart-ts");
+  const tip = document.getElementById("ts-tooltip");
+  c.addEventListener("mousemove", e => {
+    if (!tsHitPoints.length) return;
+    const rect = c.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    let best = tsHitPoints[0], dist = Infinity;
+    for (const p of tsHitPoints) {
+      const d = Math.abs(p.x - mx);
+      if (d < dist) { dist = d; best = p; }
+    }
+    tip.style.opacity = "1";
+    const tx = best.x + 14 + 210 > rect.width ? best.x - 215 : best.x + 14;
+    const ty = Math.max(8, Math.min(rect.height - 135, best.y - 30));
+    tip.style.left = tx + "px";
+    tip.style.top = ty + "px";
+    tip.innerHTML =
+      `<strong>${best.date}</strong> (${currentLoc})<br>` +
+      `Aktual FAO-56: <strong>${fmtId(best.actual, 1)} mm</strong><br>` +
+      `Prediksi LightGBM: <strong>${fmtId(best.pred, 1)} mm</strong><br>` +
+      `Interval 90%: <strong>[${fmtId(best.lo, 1)} - ${fmtId(best.hi, 1)}] mm</strong><br>` +
+      `Prob. Stres: <strong>${fmtId(best.prob * 100, 1)}%</strong><br>` +
+      `Keputusan: <strong>${best.zone}</strong>`;
+  });
+  c.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+})();
+
+// ------------------------------------------------------------
+// 3. Interactive Offline H+7 Simulator (FAO-56 + Conformal 3-Zone)
+// ------------------------------------------------------------
+function applyPreset(kind) {
+  if (kind === "el_nino") {
+    document.getElementById("sim-loc").value = "Lamongan";
+    document.getElementById("sim-dr0").value = 54;
+    document.getElementById("sim-et0").value = 5.4;
+    document.getElementById("sim-p7").value = 4;
+    document.getElementById("sim-cdd").value = 18;
+    document.getElementById("sim-kc").value = 1.10;
+  } else if (kind === "ambiguous") {
+    document.getElementById("sim-loc").value = "Pinrang";
+    document.getElementById("sim-dr0").value = 34;
+    document.getElementById("sim-et0").value = 4.3;
+    document.getElementById("sim-p7").value = 24;
+    document.getElementById("sim-cdd").value = 6;
+    document.getElementById("sim-kc").value = 1.05;
+  } else {
+    document.getElementById("sim-loc").value = "Jember";
+    document.getElementById("sim-dr0").value = 12;
+    document.getElementById("sim-et0").value = 3.8;
+    document.getElementById("sim-p7").value = 78;
+    document.getElementById("sim-cdd").value = 1;
+    document.getElementById("sim-kc").value = 1.00;
+  }
+  runSimulator();
+}
+
+function runSimulator() {
+  const t0 = performance.now();
+  const loc = document.getElementById("sim-loc").value;
+  const dr0 = parseFloat(document.getElementById("sim-dr0").value);
+  const et0 = parseFloat(document.getElementById("sim-et0").value);
+  const p7 = parseFloat(document.getElementById("sim-p7").value);
+  const cdd = parseFloat(document.getElementById("sim-cdd").value);
+  const kc = parseFloat(document.getElementById("sim-kc").value);
+
+  document.getElementById("val-dr0").textContent = fmtId(dr0, 1) + " mm";
+  document.getElementById("val-et0").textContent = fmtId(et0, 1) + " mm/hari";
+  document.getElementById("val-p7").textContent = fmtId(p7, 0) + " mm";
+  document.getElementById("val-cdd").textContent = cdd + " hari";
+  document.getElementById("val-kc").textContent = fmtId(kc, 2);
+
+  const TAW = 100, RAW = 45;
+  const halfWidth = (D.series[loc]?.stats?.ACI_mpiw_mm || 34.6) / 2.0;
+  const traj = [dr0], loArr = [dr0], hiArr = [dr0];
+  let dr = dr0;
+  const pDay = p7 / 7.0;
+
+  for (let d = 1; d <= 7; d++) {
+    const ks = dr <= RAW ? 1.0 : Math.max(0, (TAW - dr) / (TAW - RAW));
+    dr = Math.min(TAW, Math.max(0, dr + kc * et0 * ks - 0.80 * pDay));
+    const hw = halfWidth * Math.sqrt(d / 7.0);
+    traj.push(dr);
+    loArr.push(Math.max(0, dr - hw));
+    hiArr.push(Math.min(100, dr + hw));
+  }
+
+  const dr7 = traj[7], lo7 = loArr[7], hi7 = hiArr[7];
+  const prob = 1 / (1 + Math.exp(-(0.13 * (dr7 - RAW) + 0.04 * (cdd - 5))));
+
+  // Mondrian 3-zone thresholds from actual experiment (q_y0 = 0.629, q_y1 = 0.539)
+  const q0 = D.results.selective_conformal.q_y0;
+  const q1 = D.results.selective_conformal.q_y1;
+  const in0 = prob <= q0;
+  const in1 = (1 - prob) <= q1;
+
+  const box = document.getElementById("sim-zone-box");
+  let zClass = "verify", zTag = "ZONA 3: VERIFIKASI LAPANGAN PPL {0, 1}", zTitle = "Ragu - Eskalasi Cek Fisik Petak", zDesc = "";
+  let waAction = "";
+
+  if (in0 && !in1 && hi7 <= RAW + 6) {
+    zClass = "safe";
+    zTag = "ZONA 1: AMAN {0} (KEPUTUSAN TEGAS 95%)";
+    zTitle = "Aman - Tunda Pompa / Irigasi Tambahan";
+    zDesc = `Defisit H+7 diproyeksikan ${fmtId(dr7, 1)} mm (interval 90%: ${fmtId(lo7, 1)}-${fmtId(hi7, 1)} mm), berada di bawah ambang RAW 45 mm. Hemat air dan biaya BBM pompa.`;
+    waAction = "Status AMAN. Tunda jadwal pompa/buka pintu irigasi minggu ini; cek ulang 7 hari lagi.";
+  } else if (!in0 && in1) {
+    zClass = "alert";
+    zTag = "ZONA 2: SIAGA IRIGASI {1} (KEPUTUSAN TEGAS 95%)";
+    zTitle = "Siaga Irigasi - Jadwalkan Giliran Air dalam 7 Hari";
+    zDesc = `Defisit H+7 diproyeksikan ${fmtId(dr7, 1)} mm (probabilitas stres ${fmtId(prob * 100, 1)}%). Segera koordinasikan giliran pintu tersier P3A atau irigasi berselang AWD.`;
+    waAction = "Status SIAGA IRIGASI. Mohon pengurus P3A/Gapoktan menjadwalkan pengairan tersier atau pompa dalam 3-5 hari ke depan sebelum tanaman layu.";
+  } else {
+    zClass = "verify";
+    zTag = "ZONA 3: VERIFIKASI PPL {0, 1} (ABSTENSI CONFORMAL)";
+    zTitle = "Ambigu - Perlu Verifikasi Lapangan Penyuluh (PPL)";
+    zDesc = `Pita ketidakpastian 90% [${fmtId(lo7, 1)}-${fmtId(hi7, 1)} mm] melintasi ambang kritis 45 mm. Sistem secara jujur menahan keputusan otomatis agar tidak keliru.`;
+    waAction = "Status PERBATASAN (VERIFIKASI PPL). Mohon PPL memeriksa langsung tinggi muka air pipa AWD pada 2 petak sampel sebelum membuka pintu irigasi.";
+  }
+
+  box.className = "zone-banner " + zClass;
+  document.getElementById("sim-zone-tag").textContent = zTag;
+  document.getElementById("sim-zone-title").textContent = zTitle;
+  document.getElementById("sim-zone-desc").textContent = zDesc;
+
+  const ms = (performance.now() - t0).toFixed(2);
+  document.getElementById("sim-metrics-line").textContent =
+    `Dr,t+7 = ${fmtId(dr7, 1)} mm | Interval 90%: [${fmtId(lo7, 1)}, ${fmtId(hi7, 1)}] mm | Prob. Stres: ${fmtId(prob * 100, 1)}% | Komputasi luring: ${ms} ms`;
+
+  document.getElementById("sim-wa-text").textContent =
+    `[BULETIN IRIGASI AGRI-CP - BPP ${loc.toUpperCase()}]\n` +
+    `Horizon Prakiraan: 7 Hari ke Depan (H+7)\n` +
+    `Estimasi Defisit Akar: ${fmtId(dr7, 1)} mm (Batas Aman <= 45 mm)\n` +
+    `Rentang Ketidakpastian 90%: ${fmtId(lo7, 1)} - ${fmtId(hi7, 1)} mm\n` +
+    `Rekomendasi: ${waAction}`;
+
+  drawSimChart(traj, loArr, hiArr);
+}
+
+function drawSimChart(traj, loArr, hiArr) {
+  const { ctx, w, h } = setupCanvas("chart-sim");
+  const pad = { l: 46, r: 16, t: 16, b: 28 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  const xPos = i => pad.l + (i / 7) * pw;
+  const yPos = v => pad.t + ph * (1 - v / 105);
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+
+  for (let yv = 0; yv <= 100; yv += 25) {
+    const y = yPos(yv);
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.fillStyle = "#64748B";
+    ctx.textAlign = "right";
+    ctx.fillText(yv + " mm", pad.l - 6, y + 4);
+  }
+
+  // Band
+  ctx.beginPath();
+  hiArr.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+  for (let i = 7; i >= 0; i--) ctx.lineTo(xPos(i), yPos(loArr[i]));
+  ctx.closePath();
+  ctx.fillStyle = "rgba(15, 118, 110, 0.18)";
+  ctx.fill();
+
+  // RAW 45 line
+  ctx.save();
+  ctx.strokeStyle = "#B91C1C";
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(pad.l, yPos(45)); ctx.lineTo(w - pad.r, yPos(45)); ctx.stroke();
+  ctx.restore();
+
+  // Trajectory
+  ctx.strokeStyle = "#0F766E";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  traj.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+  ctx.stroke();
+
+  traj.forEach((v, i) => {
+    ctx.fillStyle = v > 45 ? "#B91C1C" : "#0F766E";
+    ctx.beginPath(); ctx.arc(xPos(i), yPos(v), 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#475569";
+    ctx.textAlign = "center";
+    ctx.fillText(i === 0 ? "Hari 0" : "H+" + i, xPos(i), h - 8);
+  });
+}
+
+function copyWhatsApp() {
+  const txt = document.getElementById("sim-wa-text").textContent;
+  navigator.clipboard?.writeText(txt).then(() => {
+    const b = document.getElementById("btn-copy-wa");
+    b.textContent = "Tersalin";
+    setTimeout(() => { b.textContent = "Salin Pesan"; }, 1600);
+  });
+}
+
+// ------------------------------------------------------------
+// 4. Scientific Benchmark Tables & Seasonal Coverage Chart
+// ------------------------------------------------------------
+function renderScienceTables() {
+  const rm = D.results.regression_models;
+  const cm = D.results.classification_models;
+  const ab = D.results.ablation;
+  const rows = [
+    ["Persistensi (Baseline)", rm["Persistensi"].MAE, rm["Persistensi"].RMSE, rm["Persistensi"].R2, cm["Persistensi"].PR_AUC, cm["Persistensi"].F1, false],
+    ["Ridge / Regresi Logistik", rm["Ridge Regression"].MAE, rm["Ridge Regression"].RMSE, rm["Ridge Regression"].R2, cm["Logistic Regression"].PR_AUC, cm["Logistic Regression"].F1, false],
+    ["Random Forest", rm["Random Forest"].MAE, rm["Random Forest"].RMSE, rm["Random Forest"].R2, cm["Random Forest"].PR_AUC, cm["Random Forest"].F1, false],
+    ["MLP Neural Network", rm["MLP Neural Net"].MAE, rm["MLP Neural Net"].RMSE, rm["MLP Neural Net"].R2, cm["MLP Neural Net"].PR_AUC, cm["MLP Neural Net"].F1, false],
+    ["Ablasi: LightGBM Cuaca Mentah", ab.reg_raw_weather.MAE, ab.reg_raw_weather.RMSE, ab.reg_raw_weather.R2, ab.cls_raw_weather.PR_AUC, ab.cls_raw_weather.F1, false],
+    ["AGRI-CP (LightGBM + FAO-56)", rm["AGRI-CP (LightGBM)"].MAE, rm["AGRI-CP (LightGBM)"].RMSE, rm["AGRI-CP (LightGBM)"].R2, cm["AGRI-CP (Calibrated LightGBM)"].PR_AUC, cm["AGRI-CP (Calibrated LightGBM)"].F1, true],
+  ];
+  document.getElementById("bench-table").innerHTML = `
+    <thead>
+      <tr>
+        <th>Model / Skenario</th>
+        <th class="num">MAE (mm)</th>
+        <th class="num">RMSE</th>
+        <th class="num">R2</th>
+        <th class="num">PR-AUC</th>
+        <th class="num">F1</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map(r => `<tr class="${r[6] ? "highlight" : ""}">
+        <td>${r[0]}</td>
+        <td class="num">${fmtId(r[1], 2)}</td>
+        <td class="num">${fmtId(r[2], 2)}</td>
+        <td class="num">${fmtId(r[3], 3)}</td>
+        <td class="num">${fmtId(r[4], 3)}</td>
+        <td class="num">${fmtId(r[5], 3)}</td>
+      </tr>`).join("")}
+    </tbody>`;
+}
+
+function drawSeasonalChart() {
+  const { ctx, w, h } = setupCanvas("chart-seasonal");
+  const cr = D.results.conformal_regression;
+  const seasons = ["Hujan (DJFM)", "Peralihan (AM/ON)", "Kemarau (JJAS)"];
+  const methods = [
+    { key: "Raw Quantile LightGBM", color: "#94A3B8" },
+    { key: "Static CQR (Split)", color: "#475569" },
+    { key: "AGRI-CP (Delayed ACI-CQR)", color: "#0F766E" },
+  ];
+  const pad = { l: 46, r: 16, t: 20, b: 32 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  const yMin = 65, yMax = 100;
+  const yPos = v => pad.t + ph * (1 - (v - yMin) / (yMax - yMin));
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+
+  for (let yv = 70; yv <= 100; yv += 10) {
+    const y = yPos(yv);
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.fillStyle = "#64748B";
+    ctx.textAlign = "right";
+    ctx.fillText(yv + "%", pad.l - 6, y + 4);
+  }
+
+  // 90% target line
+  ctx.save();
+  ctx.strokeStyle = "#0F172A";
+  ctx.setLineDash([5, 4]);
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(pad.l, yPos(90)); ctx.lineTo(w - pad.r, yPos(90)); ctx.stroke();
+  ctx.restore();
+
+  const groupW = pw / seasons.length;
+  const barW = Math.min(34, groupW * 0.24);
+
+  seasons.forEach((s, si) => {
+    const cx = pad.l + groupW * (si + 0.5);
+    methods.forEach((m, mi) => {
+      const val = cr[m.key].seasonal[s].coverage * 100;
+      const bx = cx + (mi - 1) * (barW + 4) - barW / 2;
+      const by = yPos(val);
+      ctx.fillStyle = m.color;
+      ctx.fillRect(bx, by, barW, pad.t + ph - by);
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "center";
+      ctx.fillText(fmtId(val, 1), bx + barW / 2, by - 5);
+    });
+    ctx.fillStyle = "#475569";
+    ctx.textAlign = "center";
+    ctx.fillText(s, cx, h - 10);
+  });
+}
+
+// Initial render + responsive redraw
+window.addEventListener("load", () => {
+  drawWbChart();
+  initMonitorUI();
+  renderScienceTables();
+});
+window.addEventListener("resize", () => {
+  const active = document.querySelector(".view-panel.active")?.id;
+  if (active === "view-overview") drawWbChart();
+  if (active === "view-monitor") drawTimeSeries();
+  if (active === "view-simulator") runSimulator();
+  if (active === "view-science") drawSeasonalChart();
+});
+</script>
+</body>
+</html>

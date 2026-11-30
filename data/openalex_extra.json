@@ -1,0 +1,471 @@
+{
+  "romano_cqr": [
+    {
+      "title": "A comparison of some conformal quantile regression methods",
+      "year": 2020,
+      "doi": "https://doi.org/10.1002/sta4.261",
+      "source": "Stat",
+      "cited_by": 167,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/1909.05433",
+      "authors": [
+        "Matteo Sesia",
+        "Emmanuel J. Candès"
+      ],
+      "biblio": {
+        "volume": "9",
+        "issue": "1",
+        "first_page": "e261",
+        "last_page": null
+      }
+    },
+    {
+      "title": "Conformalized Fairness Via Quantile Regression",
+      "year": 2022,
+      "doi": "https://doi.org/10.52202/068431-0840",
+      "source": "neural information processing systems",
+      "cited_by": 36,
+      "oa_status": "diamond",
+      "oa_url": "https://doi.org/10.52202/068431-0840",
+      "authors": [
+        "Meichen Liu",
+        "Lei Ding",
+        "Dengdeng Yu",
+        "Wulong Liu",
+        "Linglong Kong",
+        "Bei Jiang"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "11561",
+        "last_page": "11572"
+      }
+    },
+    {
+      "title": "Integrating Uncertainty Awareness into Conformalized Quantile Regression",
+      "year": 2024,
+      "doi": "https://doi.org/10.48550/arxiv.2306.08693",
+      "source": "International Conference on Artificial Intelligence and Statistics",
+      "cited_by": 29,
+      "oa_status": "bronze",
+      "oa_url": "https://proceedings.mlr.press/v238/rossellini24a/rossellini24a.pdf",
+      "authors": [
+        "Raphael Rossellini",
+        "Rina Foygel Barber",
+        "Rebecca M. Willett"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    }
+  ],
+  "ke_lightgbm": [
+    {
+      "title": "lightgbm: Light Gradient Boosting Machine",
+      "year": 2020,
+      "doi": "https://doi.org/10.32614/cran.package.lightgbm",
+      "source": null,
+      "cited_by": 51,
+      "oa_status": "gold",
+      "oa_url": "https://cran.r-project.org/web/packages/lightgbm/lightgbm.pdf",
+      "authors": [
+        "Yu Shi",
+        "Guolin Ke",
+        "Damien Soukhavong",
+        "James Lamb",
+        "Qi Meng",
+        "Thomas Finley"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Diagnosis of Diabetes Mellitus Using Gradient Boosting Machine (LightGBM)",
+      "year": 2021,
+      "doi": "https://doi.org/10.3390/diagnostics11091714",
+      "source": "Diagnostics",
+      "cited_by": 396,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2075-4418/11/9/1714/pdf?version=1632306973",
+      "authors": [
+        "Derara Duba Rufo",
+        "Taye Girma Debelee",
+        "Achim Ibenthal",
+        "Worku Gachena Negera"
+      ],
+      "biblio": {
+        "volume": "11",
+        "issue": "9",
+        "first_page": "1714",
+        "last_page": "1714"
+      }
+    },
+    {
+      "title": "Benchmarking and Optimization of Gradient Boosting Decision Tree Algorithms",
+      "year": 2018,
+      "doi": "https://doi.org/10.48550/arxiv.1809.04559",
+      "source": "arXiv",
+      "cited_by": 133,
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/1809.04559",
+      "authors": [
+        "Andreea Anghel",
+        "Nikolaos Papandreou",
+        "Thomas P. Parnell",
+        "Alessandro De Palma",
+        "Haralampos Pozidis"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    }
+  ],
+  "hersbach_era5": [
+    {
+      "title": "ERA5-Land: a state-of-the-art global reanalysis dataset for land applications",
+      "year": 2021,
+      "doi": "https://doi.org/10.5194/essd-13-4349-2021",
+      "source": "Earth system science data",
+      "cited_by": 7212,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.5194/essd-13-4349-2021",
+      "authors": [
+        "Joaquín Muñoz‐Sabater",
+        "Emanuel Dutra",
+        "Anna Agustí‐Panareda",
+        "Clément Albergel",
+        "Gabriele Arduini",
+        "Gianpaolo Balsamo"
+      ],
+      "biblio": {
+        "volume": "13",
+        "issue": "9",
+        "first_page": "4349",
+        "last_page": "4383"
+      }
+    },
+    {
+      "title": "GloFAS-ERA5 operational global river discharge reanalysis 1979–present",
+      "year": 2020,
+      "doi": "https://doi.org/10.5194/essd-12-2043-2020",
+      "source": "Earth system science data",
+      "cited_by": 497,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.5194/essd-12-2043-2020",
+      "authors": [
+        "Shaun Harrigan",
+        "Ervin Zsótér",
+        "Lorenzo Alfieri",
+        "Christel Prudhomme",
+        "Peter Salamon",
+        "Fredrik Wetterhall"
+      ],
+      "biblio": {
+        "volume": "12",
+        "issue": "3",
+        "first_page": "2043",
+        "last_page": "2060"
+      }
+    },
+    {
+      "title": "WFDE5: bias-adjusted ERA5 reanalysis data for impact studies",
+      "year": 2020,
+      "doi": "https://doi.org/10.5194/essd-12-2097-2020",
+      "source": "Earth system science data",
+      "cited_by": 702,
+      "oa_status": "gold",
+      "oa_url": "https://essd.copernicus.org/articles/12/2097/2020/essd-12-2097-2020.pdf",
+      "authors": [
+        "Marco Cucchi",
+        "Graham P. Weedon",
+        "Alessandro Amici",
+        "Nicolas Bellouin",
+        "Stefan Lange",
+        "Hannes Müller Schmied"
+      ],
+      "biblio": {
+        "volume": "12",
+        "issue": "3",
+        "first_page": "2097",
+        "last_page": "2120"
+      }
+    }
+  ],
+  "nearing_flood": [
+    {
+      "title": "Global prediction of extreme floods in ungauged watersheds",
+      "year": 2024,
+      "doi": "https://doi.org/10.1038/s41586-024-07145-1",
+      "source": "Nature",
+      "cited_by": 699,
+      "oa_status": "hybrid",
+      "oa_url": "https://www.nature.com/articles/s41586-024-07145-1.pdf",
+      "authors": [
+        "Grey Nearing",
+        "Déborah Cohen",
+        "Vusumuzi Dube",
+        "Martin Gauch",
+        "Oren Gilon",
+        "Shaun Harrigan"
+      ],
+      "biblio": {
+        "volume": "627",
+        "issue": "8004",
+        "first_page": "559",
+        "last_page": "563"
+      }
+    },
+    {
+      "title": "Global prediction of extreme floods in ungauged watersheds",
+      "year": 2023,
+      "doi": "https://doi.org/10.5281/zenodo.8139379",
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by": 5,
+      "oa_status": "green",
+      "oa_url": "https://doi.org/10.5281/zenodo.10045596",
+      "authors": [
+        "Grey Nearing"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Ensemble predictions of runoff in ungauged catchments",
+      "year": 2005,
+      "doi": "https://doi.org/10.1029/2005wr004289",
+      "source": "Water Resources Research",
+      "cited_by": 383,
+      "oa_status": "bronze",
+      "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2005WR004289",
+      "authors": [
+        "Neil McIntyre",
+        "Hyosang Lee",
+        "Howard Simon Wheater",
+        "Andy Young",
+        "Thorsten Wagener"
+      ],
+      "biblio": {
+        "volume": "41",
+        "issue": "12",
+        "first_page": null,
+        "last_page": null
+      }
+    }
+  ],
+  "guo_calibration": [
+    {
+      "title": "Revisiting the Calibration of Modern Neural Networks",
+      "year": 2021,
+      "doi": "https://doi.org/10.48550/arxiv.2106.07998",
+      "source": "neural information processing systems",
+      "cited_by": 709,
+      "oa_status": "diamond",
+      "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/8420d359404024567b5aefda1231af24-Paper.pdf",
+      "authors": [
+        "Matthias Minderer",
+        "Josip Djolonga",
+        "Rob Romijnders",
+        "Frances Ann Hubis",
+        "Xiaohua Zhai",
+        "Neil Houlsby"
+      ],
+      "biblio": {
+        "volume": "34",
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Calibration of Neural Networks using Splines",
+      "year": 2021,
+      "doi": "https://doi.org/10.48550/arxiv.2006.12800",
+      "source": "International Conference on Learning Representations",
+      "cited_by": 156,
+      "oa_status": "diamond",
+      "oa_url": "https://openreview.net/forum?id=eQe8DEWNN2W",
+      "authors": [
+        "Kartik Gupta",
+        "Amir Masoud Rahimi",
+        "Thalaiyasingam Ajanthan",
+        "Thomas Mensink",
+        "Cristian Sminchisescu",
+        "Richard I. Hartley"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Soft Calibration Objectives for Neural Networks",
+      "year": 2021,
+      "doi": "https://doi.org/10.48550/arxiv.2108.00106",
+      "source": "neural information processing systems",
+      "cited_by": 128,
+      "oa_status": "diamond",
+      "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/f8905bd3df64ace64a68e154ba72f24c-Paper.pdf",
+      "authors": [
+        "Archit Karandikar",
+        "Nicholas Cain",
+        "Dustin Tran",
+        "Balaji Lakshminarayanan",
+        "Jonathon Shlens",
+        "Michael Curtis Mozer"
+      ],
+      "biblio": {
+        "volume": "34",
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    }
+  ],
+  "hydro_conformal": [
+    {
+      "title": "A data-centric perspective on the information needed for hydrological uncertainty predictions",
+      "year": 2024,
+      "doi": "https://doi.org/10.5194/hess-28-4099-2024",
+      "source": "Hydrology and earth system sciences",
+      "cited_by": 28,
+      "oa_status": "gold",
+      "oa_url": "https://hess.copernicus.org/articles/28/4099/2024/hess-28-4099-2024.pdf",
+      "authors": [
+        "Andreas Auer",
+        "Martin Gauch",
+        "Frederik Kratzert",
+        "Grey Nearing",
+        "Sepp Hochreiter",
+        "Daniel Klotz"
+      ],
+      "biblio": {
+        "volume": "28",
+        "issue": "17",
+        "first_page": "4099",
+        "last_page": "4126"
+      }
+    },
+    {
+      "title": "Climate change impact on extreme precipitation and peak flood magnitude and frequency: observations from CMIP6 and hydrological models",
+      "year": 2022,
+      "doi": "https://doi.org/10.1007/s11069-021-05152-3",
+      "source": "Natural Hazards",
+      "cited_by": 139,
+      "oa_status": "hybrid",
+      "oa_url": "https://link.springer.com/content/pdf/10.1007/s11069-021-05152-3.pdf",
+      "authors": [
+        "Hadush Kidane Meresa",
+        "Bernhard Tischbein",
+        "Tewodros Walle Mekonnen"
+      ],
+      "biblio": {
+        "volume": "111",
+        "issue": "3",
+        "first_page": "2649",
+        "last_page": "2679"
+      }
+    },
+    {
+      "title": "Uncertainty quantification for probabilistic machine learning in earth observation using conformal prediction",
+      "year": 2024,
+      "doi": "https://doi.org/10.1038/s41598-024-65954-w",
+      "source": "Scientific Reports",
+      "cited_by": 109,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1038/s41598-024-65954-w",
+      "authors": [
+        "Geethen Singh",
+        "Glenn R. Moncrieff",
+        "Zander Samuel Venter",
+        "Kerry A. Cawse-Nicholson",
+        "Jasper A. Slingsby",
+        "Tamara B. Robinson"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": "1",
+        "first_page": "16166",
+        "last_page": "16166"
+      }
+    }
+  ],
+  "enso_jatim": [
+    {
+      "title": "Interactions among ENSO, the Monsoon, and Diurnal Cycle in Rainfall Variability over Java, Indonesia",
+      "year": 2010,
+      "doi": "https://doi.org/10.1175/2010jas3348.1",
+      "source": "Journal of the Atmospheric Sciences",
+      "cited_by": 241,
+      "oa_status": "bronze",
+      "oa_url": "https://journals.ametsoc.org/downloadpdf/journals/atsc/67/11/2010jas3348.1.pdf",
+      "authors": [
+        "Jian‐Hua Qian",
+        "Andrew W. Robertson",
+        "Vincent Moron"
+      ],
+      "biblio": {
+        "volume": "67",
+        "issue": "11",
+        "first_page": "3509",
+        "last_page": "3524"
+      }
+    },
+    {
+      "title": "Interannual Variability of Rainfall over Indonesia: Impacts of ENSO and IOD and Their Predictability",
+      "year": 2016,
+      "doi": "https://doi.org/10.1088/1755-1315/31/1/012043",
+      "source": "IOP Conference Series Earth and Environmental Science",
+      "cited_by": 43,
+      "oa_status": "diamond",
+      "oa_url": "https://iopscience.iop.org/article/10.1088/1755-1315/31/1/012043/pdf",
+      "authors": [
+        "Rahmat Hidayat",
+        "Kentaro Ando",
+        "Yukio Masumoto",
+        "Jing‐Jia Luo"
+      ],
+      "biblio": {
+        "volume": "31",
+        "issue": null,
+        "first_page": "012043",
+        "last_page": "012043"
+      }
+    },
+    {
+      "title": "Influences of IOD and ENSO to Indonesian Rainfall Variability: Role of Atmosphere-ocean Interaction in the Indo-pacific Sector",
+      "year": 2016,
+      "doi": "https://doi.org/10.1016/j.proenv.2016.03.070",
+      "source": "Procedia Environmental Sciences",
+      "cited_by": 191,
+      "oa_status": "diamond",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S1878029616002358/pdf",
+      "authors": [
+        "Murni Ngestu Nur’utami",
+        "Rahmat Hidayat"
+      ],
+      "biblio": {
+        "volume": "33",
+        "issue": null,
+        "first_page": "196",
+        "last_page": "203"
+      }
+    }
+  ]
+}

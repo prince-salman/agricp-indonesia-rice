@@ -1,0 +1,163 @@
+{
+  "yield_gap_seasia": [
+    {
+      "title": "Revisiting yield gaps and the scope for sustainable intensification for irrigated lowland rice in Southeast Asia",
+      "year": 2022,
+      "doi": "https://doi.org/10.1016/j.agsy.2022.103383",
+      "source": "Agricultural Systems",
+      "cited_by": 64,
+      "oa_status": "hybrid",
+      "authors": [
+        "‪João Vasco Silva",
+        "Valerien Olivier Pede",
+        "Ando Mariot Radanielson",
+        "Wataru Kodama",
+        "Ary José Duarte",
+        "Annalyn H. de Guia"
+      ],
+      "biblio": {
+        "volume": "198",
+        "issue": null,
+        "first_page": "103383",
+        "last_page": "103383"
+      }
+    },
+    {
+      "title": "Southeast Asia must narrow down the yield gap to continue to be a major rice bowl",
+      "year": 2022,
+      "doi": "https://doi.org/10.1038/s43016-022-00477-z",
+      "source": "Nature Food",
+      "cited_by": 241,
+      "oa_status": "hybrid",
+      "authors": [
+        "Shen Yuan",
+        "Alexander M. Stuart",
+        "Alice G. Laborte",
+        "Juan I. Rattalino Edreira",
+        "Achim Dobermann",
+        "Le Vu Ngoc Kien"
+      ],
+      "biblio": {
+        "volume": "3",
+        "issue": "3",
+        "first_page": "217",
+        "last_page": "226"
+      }
+    },
+    {
+      "title": "Indonesia Rice Irrigation System: Time for Innovation",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/su141912477",
+      "source": "Sustainability",
+      "cited_by": 109,
+      "oa_status": "gold",
+      "authors": [
+        "Rose Tirtalistyani",
+        "Murtiningrum Murtiningrum",
+        "R. S. Kanwar"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": "19",
+        "first_page": "12477",
+        "last_page": "12477"
+      }
+    },
+    {
+      "title": "Factors influencing the adoption of sustainable agricultural practices for rice cultivation in Southeast Asia: a review",
+      "year": 2024,
+      "doi": "https://doi.org/10.1007/s13593-024-00960-w",
+      "source": "Agronomy for Sustainable Development",
+      "cited_by": 78,
+      "oa_status": "hybrid",
+      "authors": [
+        "Sheng-Han-Erin Chang",
+        "Emmanuel Olatunbosun Benjamin",
+        "Johannes Sauer"
+      ],
+      "biblio": {
+        "volume": "44",
+        "issue": "3",
+        "first_page": "27",
+        "last_page": null
+      }
+    }
+  ],
+  "indonesia_rice_factors": [
+    {
+      "title": "Rice Food Security on Small Farmer Households Under Current Mechanization Level in Kampar Region, Indonesia",
+      "year": 2023,
+      "doi": "https://doi.org/10.18517/ijaseit.13.5.18475",
+      "source": "International Journal on Advanced Science Engineering and Information Technology",
+      "cited_by": 10,
+      "oa_status": "hybrid",
+      "authors": [
+        "Ujang Paman",
+        "Saipul Bahri",
+        "Agung Pramono"
+      ],
+      "biblio": {
+        "volume": "13",
+        "issue": "5",
+        "first_page": "1805",
+        "last_page": "1812"
+      }
+    },
+    {
+      "title": "Productivity and Welfare of Rice Farmers in Indonesia: A Policy Reorientation toward Innovation and Total Factor Productivity",
+      "year": 2026,
+      "doi": "https://doi.org/10.36574/jpp.v10i2.804",
+      "source": "Jurnal Perencanaan Pembangunan The Indonesian Journal of Development Planning",
+      "cited_by": 2,
+      "oa_status": "diamond",
+      "authors": [
+        "Arif Haryana"
+      ],
+      "biblio": {
+        "volume": "10",
+        "issue": "2",
+        "first_page": "316",
+        "last_page": "324"
+      }
+    },
+    {
+      "title": "Farm Mechanization Innovation Capacity and Rice Productivity: Evidence from Small Scale Rice Farmers in Kwara State, Nigeria",
+      "year": 2024,
+      "doi": "https://doi.org/10.38124/ijisrt/ijisrt24sep906",
+      "source": "International Journal of Innovative Science and Research Technology (IJISRT)",
+      "cited_by": 1,
+      "oa_status": "diamond",
+      "authors": [
+        "Abiola Adebunmi Olarinre",
+        "Adedolapo Kemi Ajala",
+        "Muibat Omolara Ganiyu"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "2102",
+        "last_page": "2107"
+      }
+    },
+    {
+      "title": "The rapid rise of agricultural mechanization in Myanmar",
+      "year": 2021,
+      "doi": "https://doi.org/10.1016/j.foodpol.2021.102095",
+      "source": "Food Policy",
+      "cited_by": 209,
+      "oa_status": "hybrid",
+      "authors": [
+        "Ben Belton",
+        "Myat Thida Win",
+        "Xiaobo Zhang",
+        "Mateusz Filipski"
+      ],
+      "biblio": {
+        "volume": "101",
+        "issue": null,
+        "first_page": "102095",
+        "last_page": "102095"
+      }
+    }
+  ]
+}

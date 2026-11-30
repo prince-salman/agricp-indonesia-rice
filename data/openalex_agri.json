@@ -1,0 +1,869 @@
+{
+  "agri_ai_irrig": [
+    {
+      "title": "Machine Learning for Smart Irrigation in Agriculture: How Far along Are We?",
+      "year": 2024,
+      "doi": "https://doi.org/10.3390/info15060306",
+      "source": "Information",
+      "cited_by": 87,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2078-2489/15/6/306/pdf?version=1716563699",
+      "authors": [
+        "Marco Del Coco",
+        "Marco Leo",
+        "Pierluigi Carcagnì"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "6",
+        "first_page": "306",
+        "last_page": "306"
+      }
+    },
+    {
+      "title": "Investigation of Irrigation Water Requirement and Evapotranspiration for Water Resource Management in Southern Punjab, Pakistan",
+      "year": 2023,
+      "doi": "https://doi.org/10.3390/su15031768",
+      "source": "Sustainability",
+      "cited_by": 69,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2071-1050/15/3/1768/pdf?version=1673951309",
+      "authors": [
+        "Sajjad Hussain",
+        "Muhammad Mubeen",
+        "Wajid Nasim",
+        "Shah Fahad",
+        "Musaddiq Ali",
+        "Muhammad Azhar Ehsan"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "3",
+        "first_page": "1768",
+        "last_page": "1768"
+      }
+    },
+    {
+      "title": "Towards Smart Irrigation: A Literature Review on the Use of Geospatial Technologies and Machine Learning in the Management of Water Resources in Arboriculture",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/agronomy12020297",
+      "source": "Agronomy",
+      "cited_by": 89,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4395/12/2/297/pdf?version=1643186515",
+      "authors": [
+        "Youssef Ahansal",
+        "Mourad Bouziani",
+        "Reda Yaagoubi",
+        "Imane Sebari",
+        "Karima Sebari",
+        "Lahcen Kenny"
+      ],
+      "biblio": {
+        "volume": "12",
+        "issue": "2",
+        "first_page": "297",
+        "last_page": "297"
+      }
+    },
+    {
+      "title": "Internet of Things-Based Automated Solutions Utilizing Machine Learning for Smart and Real-Time Irrigation Management: A Review",
+      "year": 2024,
+      "doi": "https://doi.org/10.3390/s24237480",
+      "source": "Sensors",
+      "cited_by": 163,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/1424-8220/24/23/7480/pdf?version=1732353293",
+      "authors": [
+        "Bryan Nsoh",
+        "Abia Katimbo",
+        "Hongzhi Guo",
+        "Derek M. Heeren",
+        "Hope Njuki Nakabuye",
+        "Xin Qiao"
+      ],
+      "biblio": {
+        "volume": "24",
+        "issue": "23",
+        "first_page": "7480",
+        "last_page": "7480"
+      }
+    },
+    {
+      "title": "Implementation of an Irrigation System to Estimate Water in Hydroponic Crops through Evapotranspiration",
+      "year": 2021,
+      "doi": "https://doi.org/10.55969/paradigmplus.v2n1a2",
+      "source": "ParadigmPlus",
+      "cited_by": 3,
+      "oa_status": "diamond",
+      "oa_url": "https://journals.itiud.org/index.php/paradigmplus/article/download/32/31",
+      "authors": [
+        "Jorge Hernandez",
+        "Karen Daza"
+      ],
+      "biblio": {
+        "volume": "2",
+        "issue": "1",
+        "first_page": "20",
+        "last_page": "39"
+      }
+    }
+  ],
+  "rice_vietnam_indo": [
+    {
+      "title": "The Role of Fertilizer Subsidies in Rice Productivity and Profitability: Evidence from Indonesian Smallholder Farmers",
+      "year": 2026,
+      "doi": "https://doi.org/10.15408/sjie.v15i1.50435",
+      "source": "Signifikan Jurnal Ilmu Ekonomi",
+      "cited_by": 6,
+      "oa_status": "diamond",
+      "oa_url": "https://journal.uinjkt.ac.id/signifikan/article/download/50435/18951",
+      "authors": [
+        "Widyastutik Widyastutik",
+        "Mimin Aminah",
+        "Dian Verawati Panjaitan",
+        "Eko Rudy Cahyadi"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "1",
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "Agroforestry contributions to smallholder farmer food security in Indonesia",
+      "year": 2021,
+      "doi": "https://doi.org/10.1007/s10457-021-00632-8",
+      "source": "Agroforestry Systems",
+      "cited_by": 330,
+      "oa_status": "hybrid",
+      "oa_url": "https://link.springer.com/content/pdf/10.1007/s10457-021-00632-8.pdf",
+      "authors": [
+        "Colm P. Duffy",
+        "Gregory G. Toth",
+        "Robert P. O. Hagan",
+        "Peter C. McKeown",
+        "Syed Ajijur Rahman",
+        "Yekti Widyaningsih"
+      ],
+      "biblio": {
+        "volume": "95",
+        "issue": "6",
+        "first_page": "1109",
+        "last_page": "1124"
+      }
+    },
+    {
+      "title": "Factors That Influence the Intention of Smallholder Rice Farmers to Adopt Cleaner Production Practices: An Empirical Study of Precision Agriculture Adoption",
+      "year": 2023,
+      "doi": "https://doi.org/10.1177/0193841x231200775",
+      "source": "Evaluation Review",
+      "cited_by": 99,
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1177/0193841x231200775",
+      "authors": [
+        "Long Le Hoang Nguyen",
+        "Duong T. Khuu",
+        "Alrence Santiago Halibas",
+        "Trung Quang Nguyen"
+      ],
+      "biblio": {
+        "volume": "48",
+        "issue": "4",
+        "first_page": "692",
+        "last_page": "735"
+      }
+    },
+    {
+      "title": "Does Technology Adoption Improve Agricultural Productivity? Evidence from Smallholder Arabica Coffee Farming in Indonesia",
+      "year": 2026,
+      "doi": "https://doi.org/10.3390/economies14050175",
+      "source": "Economies",
+      "cited_by": 3,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2227-7099/14/5/175/pdf?version=1778580566",
+      "authors": [
+        "Heppi Syofya",
+        "Haryadi Haryadi",
+        "Junaidi Junaidi",
+        "Siti Romlah Noer Hodijah"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": "5",
+        "first_page": "175",
+        "last_page": "175"
+      }
+    },
+    {
+      "title": "Climate precarity in rural livelihoods: Agrarian transformations and smallholder vulnerability in Vietnam",
+      "year": 2023,
+      "doi": "https://doi.org/10.1111/joac.12555",
+      "source": "Journal of Agrarian Change",
+      "cited_by": 25,
+      "oa_status": "hybrid",
+      "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/joac.12555",
+      "authors": [
+        "Pamela D. McElwee",
+        "Nghiem Phuong Tuyen",
+        "Lê Thị Vân Huệ",
+        "Vũ Thị Diệu Hương"
+      ],
+      "biblio": {
+        "volume": "23",
+        "issue": "4",
+        "first_page": "661",
+        "last_page": "686"
+      }
+    }
+  ],
+  "awd_vietnam": [
+    {
+      "title": "Using the Internet of Things to promote alternate wetting and drying irrigation for rice in Vietnam’s Mekong Delta",
+      "year": 2021,
+      "doi": "https://doi.org/10.1007/s13593-021-00705-z",
+      "source": "Agronomy for Sustainable Development",
+      "cited_by": 46,
+      "oa_status": "bronze",
+      "oa_url": "https://link.springer.com/content/pdf/10.1007/s13593-021-00705-z.pdf",
+      "authors": [
+        "Vu Bang Pham",
+        "Diep Thanh Tung",
+        "Karin Fock",
+        "Thai‐Son Nguyen"
+      ],
+      "biblio": {
+        "volume": "41",
+        "issue": "3",
+        "first_page": "43",
+        "last_page": null
+      }
+    },
+    {
+      "title": "Genotypic responses of rice to alternate wetting and drying irrigation in the Mekong Delta",
+      "year": 2023,
+      "doi": "https://doi.org/10.1111/jac.12649",
+      "source": "Journal of Agronomy and Crop Science",
+      "cited_by": 12,
+      "oa_status": "hybrid",
+      "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jac.12649",
+      "authors": [
+        "Kristian Johnson",
+        "Thuong Bach Thi Vo",
+        "Duong Van Nha",
+        "Folkard Asch"
+      ],
+      "biblio": {
+        "volume": "209",
+        "issue": "5",
+        "first_page": "593",
+        "last_page": "612"
+      }
+    },
+    {
+      "title": "Evaluating the Performance of Alternate Wetting and Drying Irrigation Technology: An On-farm Rice Case Study in An Giang Province, the Mekong Delta of Vietnam",
+      "year": 2024,
+      "doi": "https://doi.org/10.47836/pjtas.47.3.02",
+      "source": "Pertanika journal of tropical agricultural science",
+      "cited_by": 4,
+      "oa_status": "diamond",
+      "oa_url": "http://www.pertanika.upm.edu.my/resources/files/Pertanika PAPERS/inpress/jtas/02 JTAS-2904-2023.pdf",
+      "authors": [
+        "Nha V. Duong",
+        "Van Huynh Thanh Pham",
+        "Hue Thi Le",
+        "Sang Thanh Nguyen",
+        "Duc Ngoc Huynh"
+      ],
+      "biblio": {
+        "volume": "47",
+        "issue": "3",
+        "first_page": "605",
+        "last_page": "619"
+      }
+    },
+    {
+      "title": "How Expectations, Information, and Subsidies Influence Farmers’ Use of Alternate Wetting and Drying in Vietnam’s River Deltas",
+      "year": 2020,
+      "doi": "https://doi.org/10.22004/ag.econ.305255",
+      "source": "RePEc: Research Papers in Economics",
+      "cited_by": 0,
+      "oa_status": "green",
+      "oa_url": "http://ageconsearch.umn.edu/record/305255",
+      "authors": [
+        "Justin McKinley",
+        "Bjoern Ole Sander",
+        "Quynh Vuduong",
+        "Mai, Trinh",
+        "Jeffrey T. LaFrance"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      }
+    },
+    {
+      "title": "THE INFLUENCE OF CULTURAL FACTORS ON THE ACCEPTANCE OF ALTERNATE WETTING AND DRYING TECHNOLOGY AMONG RICE FARMERS IN THE VIETNAMESE MEKONG DELTA",
+      "year": 2022,
+      "doi": "https://doi.org/10.46754/jssm.2022.03.006",
+      "source": "Journal of Sustainability Science and Management",
+      "cited_by": 7,
+      "oa_status": "bronze",
+      "oa_url": "https://doi.org/10.46754/jssm.2022.03.006",
+      "authors": [
+        "Vu Bang Pham",
+        "Khanh Tiet Pham",
+        "Diep Thanh Tung"
+      ],
+      "biblio": {
+        "volume": "17",
+        "issue": "3",
+        "first_page": "60",
+        "last_page": "71"
+      }
+    }
+  ],
+  "fao56_ml": [
+    {
+      "title": "Comparative assessment of empirical and hybrid machine learning models for estimating daily reference evapotranspiration in sub-humid and semi-arid climates",
+      "year": 2025,
+      "doi": "https://doi.org/10.1038/s41598-024-83859-6",
+      "source": "Scientific Reports",
+      "cited_by": 67,
+      "oa_status": "gold",
+      "oa_url": "https://www.nature.com/articles/s41598-024-83859-6.pdf",
+      "authors": [
+        "Siham Acharki",
+        "Ali Raza",
+        "Dinesh Kumar Vishwakarma",
+        "Mina Amharref",
+        "Abdes Samed Bernoussi",
+        "Sudhir Kumar Singh"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "1",
+        "first_page": "2542",
+        "last_page": "2542"
+      }
+    },
+    {
+      "title": "MACHINE LEARNING MODELS (MLP, RANDOM FOREST, LIGHTGBM) FOR DAILY ET₀ ESTIMATION WITH LIMITED DATA IN HUMID MEDITERRANEAN REGION (JIJEL) ALGERIA",
+      "year": 2026,
+      "doi": "https://doi.org/10.18623/rvd.v23.n3.4267",
+      "source": "Veredas do Direito Direito Ambiental e Desenvolvimento Sustentável",
+      "cited_by": 1,
+      "oa_status": "diamond",
+      "oa_url": "https://revista.domhelder.edu.br/index.php/veredas/article/download/4267/26696",
+      "authors": [
+        "Assia Meziani"
+      ],
+      "biblio": {
+        "volume": "23",
+        "issue": "3",
+        "first_page": "e234267",
+        "last_page": "e234267"
+      }
+    },
+    {
+      "title": "A residual LSTM Model with feature-agnostic training for reliable estimation of FAO-56 Penman–Monteith reference evapotranspiration for rice in data-sparse environments",
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.apples.2026.100357",
+      "source": "Applications in Engineering Science",
+      "cited_by": 0,
+      "oa_status": "gold",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S266649682600066X/pdf",
+      "authors": [
+        "Fazlul Hasan Siddiqui",
+        "Md. Rahad Khan",
+        "Md. Monjurul Islam",
+        "Ferdaus Anam Jibon",
+        "Md Belal Hossain"
+      ],
+      "biblio": {
+        "volume": "28",
+        "issue": null,
+        "first_page": "100357",
+        "last_page": "100357"
+      }
+    },
+    {
+      "title": "Machine learning methods for estimating reference evapotranspiration",
+      "year": 2024,
+      "doi": "https://doi.org/10.54386/jam.v26i1.2462",
+      "source": "Journal of Agrometeorology",
+      "cited_by": 23,
+      "oa_status": "diamond",
+      "oa_url": "https://journal.agrimetassociation.org/index.php/jam/article/download/2462/1574",
+      "authors": [
+        "Amit Bijlwan",
+        "SHWETA POKHRIYAL",
+        "Rajeev Ranjan",
+        "Rashmi Singh",
+        "Ankita Jha"
+      ],
+      "biblio": {
+        "volume": "26",
+        "issue": "1",
+        "first_page": "63",
+        "last_page": "68"
+      }
+    },
+    {
+      "title": "Machine Learning for Reference Crop Evapotranspiration Modeling: A State-of-the-Art Review and Future Directions",
+      "year": 2025,
+      "doi": "https://doi.org/10.3390/agronomy15092038",
+      "source": "Agronomy",
+      "cited_by": 18,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4395/15/9/2038/pdf?version=1756130381",
+      "authors": [
+        "Yu Chun Chang",
+        "Chenglong Zhang",
+        "Ju Wen Huang",
+        "Hong Chang",
+        "Chaozi Wang",
+        "Zailin Huo"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "9",
+        "first_page": "2038",
+        "last_page": "2038"
+      }
+    }
+  ],
+  "drought_rice_indo": [
+    {
+      "title": "Spatial Heterogeneity of Rice Production Responses to ENSO Anomalies in Banten Province, Indonesia",
+      "year": 2026,
+      "doi": "https://doi.org/10.55043/jaast.v10i1.503",
+      "source": "Journal of Applied Agricultural Science and Technology",
+      "cited_by": 3,
+      "oa_status": "gold",
+      "oa_url": "https://www.jaast.org/index.php/jaast/article/download/503/254",
+      "authors": [
+        "Tian Mulyaqin",
+        "Rita Nurmalina",
+        "Nunung Kusnadi",
+        "Bambang H. Trisasongko"
+      ],
+      "biblio": {
+        "volume": "10",
+        "issue": "1",
+        "first_page": "105",
+        "last_page": "122"
+      }
+    },
+    {
+      "title": "Impact of ENSO Events on Droughts in China",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/atmos13111764",
+      "source": "Atmosphere",
+      "cited_by": 62,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4433/13/11/1764/pdf?version=1666856005",
+      "authors": [
+        "Aifeng Lv",
+        "Lei Fan",
+        "Wenxiang Zhang"
+      ],
+      "biblio": {
+        "volume": "13",
+        "issue": "11",
+        "first_page": "1764",
+        "last_page": "1764"
+      }
+    },
+    {
+      "title": "Influence of ENSO on Droughts and Vegetation in a High Mountain Equatorial Climate Basin",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/atmos13122123",
+      "source": "Atmosphere",
+      "cited_by": 18,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4433/13/12/2123/pdf?version=1671602822",
+      "authors": [
+        "Jheimy Pacheco",
+        "Abel Solera",
+        "Álex Avilés",
+        "María Dolores Tonón"
+      ],
+      "biblio": {
+        "volume": "13",
+        "issue": "12",
+        "first_page": "2123",
+        "last_page": "2123"
+      }
+    },
+    {
+      "title": "Rainfall Variability and Rice Production under Climate Change: Empirical Evidence and Climate-Smart Adaptation in Bogor Regency, Indonesia",
+      "year": 2026,
+      "doi": "https://doi.org/10.23917/saintek.v3i1.19831",
+      "source": "Jurnal Penelitian Sains Teknologi",
+      "cited_by": 0,
+      "oa_status": "diamond",
+      "oa_url": "https://journals2.ums.ac.id/saintek/article/download/19831/6299",
+      "authors": [
+        "Santosa Pradana Putra Setya Negara",
+        "Rhavida Anniza Andyani",
+        "Ni Putu Vida Indriani",
+        "Akmil Asril",
+        "Lucas Nathaniel Tan",
+        "Lucas Adrian Lee"
+      ],
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "60",
+        "last_page": "94"
+      }
+    },
+    {
+      "title": "The impacts of climate variability on coffee yield in five indonesian coffee production centers",
+      "year": 2021,
+      "doi": "https://doi.org/10.25186/.v16i.1917",
+      "source": "Coffee Science",
+      "cited_by": 22,
+      "oa_status": "diamond",
+      "oa_url": "http://www.coffeescience.ufla.br/index.php/Coffeescience/article/download/1917/2326",
+      "authors": [
+        "Yeli Sarvina",
+        "Tania June",
+        "Surjono Hadi Sutjahjo",
+        "Rita Nurmalina",
+        "Elza Surmaini"
+      ],
+      "biblio": {
+        "volume": "16",
+        "issue": null,
+        "first_page": "1",
+        "last_page": "9"
+      }
+    }
+  ],
+  "smallholder_agritech": [
+    {
+      "title": "Digital Agricultural Technology for Smallholder Farmers: Barriers and Opportunities in Indonesia",
+      "year": 2025,
+      "doi": "https://doi.org/10.24843/soca.2024.v18.i03.p01",
+      "source": "JOURNAL ON SOCIAL ECONOMIC OF AGRICULTURE AND AGRIBUSINESS",
+      "cited_by": 40,
+      "oa_status": "diamond",
+      "oa_url": "https://ojs.unud.ac.id/index.php/soca/article/download/125758/59720",
+      "authors": [
+        "Dias Satria",
+        "Wahida Maghraby",
+        "Axellina Muara Setyanti"
+      ],
+      "biblio": {
+        "volume": "18",
+        "issue": "3",
+        "first_page": "267",
+        "last_page": "267"
+      }
+    },
+    {
+      "title": "Digital Technology Adoption by Smallholder Farmers in Indonesia",
+      "year": 2026,
+      "doi": "https://doi.org/10.66324/janr.v1i3.207",
+      "source": "Journal of Agribusiness and Natural Resources",
+      "cited_by": 3,
+      "oa_status": "hybrid",
+      "oa_url": "https://ojs.projurnal.com/index.php/janr/article/download/207/158",
+      "authors": [
+        "Muhammad Hasyim"
+      ],
+      "biblio": {
+        "volume": "1",
+        "issue": "3",
+        "first_page": "140",
+        "last_page": "153"
+      }
+    },
+    {
+      "title": "Towards Sustainable Digital Agriculture for Smallholder Farmers: A Systematic Literature Review",
+      "year": 2023,
+      "doi": "https://doi.org/10.3390/su151612530",
+      "source": "Sustainability",
+      "cited_by": 295,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2071-1050/15/16/12530/pdf?version=1692332276",
+      "authors": [
+        "Nametshego Gumbi",
+        "Lucas Gumbi",
+        "Hossana Twinomurinzi"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "16",
+        "first_page": "12530",
+        "last_page": "12530"
+      }
+    },
+    {
+      "title": "Main drivers and barriers to the adoption of Digital Agriculture technologies",
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.atech.2024.100459",
+      "source": "Smart Agricultural Technology",
+      "cited_by": 355,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1016/j.atech.2024.100459",
+      "authors": [
+        "Thais Dibbern",
+        "L. A. S. Romani",
+        "S. M. F. S. Massruhá"
+      ],
+      "biblio": {
+        "volume": "8",
+        "issue": null,
+        "first_page": "100459",
+        "last_page": "100459"
+      }
+    },
+    {
+      "title": "Digital Literacy of Smallholder Farmers in Tanzania",
+      "year": 2023,
+      "doi": "https://doi.org/10.3390/su151713149",
+      "source": "Sustainability",
+      "cited_by": 94,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2071-1050/15/17/13149/pdf?version=1693534013",
+      "authors": [
+        "Mawazo Mwita Magesa",
+        "Joan Jonathan",
+        "Justin Kalisti Urassa"
+      ],
+      "biblio": {
+        "volume": "15",
+        "issue": "17",
+        "first_page": "13149",
+        "last_page": "13149"
+      }
+    }
+  ],
+  "agri_conformal": [
+    {
+      "title": "Uncertainty Quantification of Soil Organic Carbon Estimation from Remote Sensing Data with Conformal Prediction",
+      "year": 2024,
+      "doi": "https://doi.org/10.3390/rs16030438",
+      "source": "Remote Sensing",
+      "cited_by": 69,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2072-4292/16/3/438/pdf?version=1705998802",
+      "authors": [
+        "Nafiseh Kakhani",
+        "Setareh Alamdar",
+        "Ndiye Michael Kebonye",
+        "Meisam Amani",
+        "Thomas Scholten"
+      ],
+      "biblio": {
+        "volume": "16",
+        "issue": "3",
+        "first_page": "438",
+        "last_page": "438"
+      }
+    },
+    {
+      "title": "Crop Prediction Based on Characteristics of the Agricultural Environment Using Various Feature Selection Techniques and Classifiers",
+      "year": 2022,
+      "doi": "https://doi.org/10.1109/access.2022.3154350",
+      "source": "IEEE Access",
+      "cited_by": 195,
+      "oa_status": "gold",
+      "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/9668973/09721191.pdf",
+      "authors": [
+        "S. P. Raja",
+        "Barbara Helena Sawicka",
+        "Zoran Stamenković",
+        "G. Mariammal"
+      ],
+      "biblio": {
+        "volume": "10",
+        "issue": null,
+        "first_page": "23625",
+        "last_page": "23641"
+      }
+    },
+    {
+      "title": "Prediction Model for Daily Reference Crop Evapotranspiration Based on Hybrid Algorithm in Semi-Arid Regions of China",
+      "year": 2022,
+      "doi": "https://doi.org/10.3390/atmos13060922",
+      "source": "Atmosphere",
+      "cited_by": 12,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-4433/13/6/922/pdf?version=1654520472",
+      "authors": [
+        "Xinbo Zhao",
+        "Yuanze Li",
+        "Zhenhua Zhao",
+        "Xuguang Xing",
+        "Guohua Feng",
+        "Jiayi Bai"
+      ],
+      "biblio": {
+        "volume": "13",
+        "issue": "6",
+        "first_page": "922",
+        "last_page": "922"
+      }
+    },
+    {
+      "title": "Maize yield prediction and condition monitoring at the sub-county scale in Kenya: synthesis of remote sensing information and crop modeling",
+      "year": 2024,
+      "doi": "https://doi.org/10.1038/s41598-024-62623-w",
+      "source": "Scientific Reports",
+      "cited_by": 17,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1038/s41598-024-62623-w",
+      "authors": [
+        "Harison Kiplagat Kipkulei",
+        "Sonoko Dorothea Bellingrath‐Kimura",
+        "Marcos Lana",
+        "Gohar Ghazaryan",
+        "Roland Baatz",
+        "Custódio Matavel"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": "1",
+        "first_page": "14227",
+        "last_page": "14227"
+      }
+    },
+    {
+      "title": "sUAS Remote Sensing of Vineyard Evapotranspiration Quantifies Spatiotemporal Uncertainty in Satellite-Borne ET Estimates",
+      "year": 2020,
+      "doi": "https://doi.org/10.3390/rs12193251",
+      "source": "Remote Sensing",
+      "cited_by": 10,
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2072-4292/12/19/3251/pdf?version=1602054885",
+      "authors": [
+        "Michael Kalua",
+        "Anna M. Rallings",
+        "Lorenzo Booth",
+        "Josué Medellín‐Azuara",
+        "Stefano Carpin",
+        "Joshua H. Viers"
+      ],
+      "biblio": {
+        "volume": "12",
+        "issue": "19",
+        "first_page": "3251",
+        "last_page": "3251"
+      }
+    }
+  ],
+  "soil_moisture_ml": [
+    {
+      "title": "Soil water balance models for determining crop water and irrigation requirements and irrigation scheduling focusing on the FAO56 method and the dual Kc approach",
+      "year": 2020,
+      "doi": "https://doi.org/10.1016/j.agwat.2020.106357",
+      "source": "Agricultural Water Management",
+      "cited_by": 336,
+      "oa_status": "green",
+      "oa_url": "https://repositorio.ulisboa.pt/bitstream/10400.5/21807/1/REP-LEAF-iv-Pereira%20et%20al-2020.pdf",
+      "authors": [
+        "Luis Santos Pereira",
+        "Paula Paredes",
+        "Nebo Z. Jovanovic"
+      ],
+      "biblio": {
+        "volume": "241",
+        "issue": null,
+        "first_page": "106357",
+        "last_page": "106357"
+      }
+    },
+    {
+      "title": "Transferable field-scale daily soil moisture forecasting in cotton with a minimal-input LSTM for irrigation scheduling",
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.atech.2026.102178",
+      "source": "Smart Agricultural Technology",
+      "cited_by": 4,
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1016/j.atech.2026.102178",
+      "authors": [
+        "Qiong Su",
+        "Yun Lin",
+        "Glen C. Rains",
+        "Javad Mohammadpour Velni"
+      ],
+      "biblio": {
+        "volume": "14",
+        "issue": null,
+        "first_page": "102178",
+        "last_page": "102178"
+      }
+    },
+    {
+      "title": "Learning-based multi-agent MPC for irrigation scheduling",
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.conengprac.2024.105908",
+      "source": "Control Engineering Practice",
+      "cited_by": 66,
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1016/j.conengprac.2024.105908",
+      "authors": [
+        "Bernard Twum Agyeman",
+        "Mohamed Naouri",
+        "Willemijn M. Appels",
+        "Jinfeng Liu",
+        "Sirish L. Shah"
+      ],
+      "biblio": {
+        "volume": "147",
+        "issue": null,
+        "first_page": "105908",
+        "last_page": "105908"
+      }
+    },
+    {
+      "title": "A Survey Towards Decision Support System on Smart Irrigation Scheduling Using Machine Learning approaches",
+      "year": 2022,
+      "doi": "https://doi.org/10.1007/s11831-022-09746-3",
+      "source": "Archives of Computational Methods in Engineering",
+      "cited_by": 121,
+      "oa_status": "green",
+      "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9083007/pdf/",
+      "authors": [
+        "Mandeep Kaur Saggi",
+        "Sushma Jain"
+      ],
+      "biblio": {
+        "volume": "29",
+        "issue": "6",
+        "first_page": "4455",
+        "last_page": "4478"
+      }
+    },
+    {
+      "title": "Reinforcement Learning Algorithm for Optimising Durian Irrigation Systems: Maximising Growth and Water Efficiency",
+      "year": 2024,
+      "doi": "https://doi.org/10.32890/jict2024.23.4.4",
+      "source": "Journal of Information and Communication Technology",
+      "cited_by": 2,
+      "oa_status": "diamond",
+      "oa_url": "https://e-journal.uum.edu.my/index.php/jict/article/download/24325/4514",
+      "authors": [
+        "Muhammad Shahrul Azwan Ramli",
+        "Mohamad Shukri Zainal Abidin",
+        "Nor Shahida Hasan",
+        "Mohd Nadzri Md Reba",
+        "Keshinro Kazeem Kolawole",
+        "Rizqi Andry Ardiansyah"
+      ],
+      "biblio": {
+        "volume": "23",
+        "issue": "4",
+        "first_page": "667",
+        "last_page": "707"
+      }
+    }
+  ]
+}

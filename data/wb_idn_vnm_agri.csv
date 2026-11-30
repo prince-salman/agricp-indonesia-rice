@@ -1,0 +1,61 @@
+indicator,code,country,iso3,year,value
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2024,5421.4
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2023,5418.2
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2022,5392.8
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2021,5324.3
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2020,5200.3
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2019,5351.2
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2018,5227.8
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2017,5138.4
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2016,5158.7
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2015,5313.8
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2014,5099.1
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2013,5087.0
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2012,5086.8
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2011,4891.3
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Indonesia,IDN,2010,4872.4
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2024,6037.8
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2023,5995.3
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2022,5903.9
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2021,5947.1
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2020,5797.3
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2019,5715.8
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2018,5685.4
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2017,5434.4
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2016,5441.0
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2015,5601.2
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2014,5577.8
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2013,5425.5
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2012,5462.0
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2011,5381.2
+cereal_yield_kg_ha,AG.YLD.CREL.KG,Viet Nam,VNM,2010,5177.5
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2024,12.6097220294251
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2023,12.5294431866213
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2022,12.3996501634108
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2021,13.2801691376596
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2020,13.6984142796138
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2019,12.7126026577522
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2018,12.8084975586902
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2017,13.1566308462661
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2016,13.4787485470271
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2015,13.4926435578886
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2014,13.3367549992146
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2013,13.3566991621949
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2012,13.3739742350727
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2011,13.5122870743946
+agri_pct_gdp,NV.AGR.TOTL.ZS,Indonesia,IDN,2010,13.929212707137
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2024,12.0289339019357
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2023,11.8713266425191
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2022,11.8802998248459
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2021,12.6030904652745
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2020,12.6554035685556
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2019,11.7845285540387
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2018,12.3066684310428
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2017,12.9298794852362
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2016,13.8182553730866
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2015,14.4747261789547
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2014,14.8803489262722
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2013,15.2156122465127
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2012,16.199507640393
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2011,16.2591484896283
+agri_pct_gdp,NV.AGR.TOTL.ZS,Viet Nam,VNM,2010,15.3750906872381
