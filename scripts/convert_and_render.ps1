@@ -34,5 +34,7 @@ for i, page in enumerate(doc):
 full_text = '\n'.join(p.get_text() for p in doc)
 print('Em-dash count in PDF:', full_text.count('\u2014'))
 print('Stray double-asterisk count in PDF:', full_text.count('**'))
+print('Stray markup brace {{ / }} count in PDF:', full_text.count('{{'), '/', full_text.count('}}'))
+print('Exclamation mark count in PDF:', full_text.count('!'))
 print('Total words in PDF:', len(full_text.split()))
 "

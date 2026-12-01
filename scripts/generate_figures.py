@@ -74,9 +74,9 @@ def make_fig1():
                     bbox=dict(boxstyle="square,pad=0.2", facecolor="#FFFFFF", edgecolor="none"))
 
     draw_box(2, 48.5, 44, 14.0, "TAHAP 1: SINKRONISASI DATA TERBUKA (< 50 KB)", [
-        "- Arsip ERA5-Land (2015-2025): 5 wilayah latih + 3 uji baru",
-        "- Mode offline-first BPP: sinkronisasi paket cuaca ringan",
-        "  mingguan/harian (P, Tmax/min, RH, angin, radiasi, ET0)"
+        "- Latih/Arsip: ERA5-Land (2015-2025, 5 latih + 3 uji baru)",
+        "- Operasi harian BPP: BMKG/ECMWF IFS + penakar lokal",
+        "- Fallback tunda > 3 hari: beku alpha_t & eskalasi Zona 3"
     ])
 
     draw_box(54, 48.5, 44, 14.0, "TAHAP 2: PROKSI NERACA AIR FISIKA FAO-56", [
@@ -334,9 +334,9 @@ def make_fig5():
     ax1.axhline(90.0, color="#111111", lw=1.1, ls="--", zorder=2, label="Target Nominal (90%)")
 
     series_u = [
-        ("Raw_coverage", "Raw Quantile", "#FFFFFF", "///"),
-        ("Static_CQR_coverage", "Static CQR", "#BFBFBF", ""),
-        ("ACI_coverage", "Delayed ACI-CQR", "#262626", ""),
+        ("Raw_coverage", "Raw Quantile (Beku)", "#FFFFFF", "///"),
+        ("Static_CQR_coverage", "Static CQR (Beku)", "#BFBFBF", ""),
+        ("ACI_coverage", "Delayed ACI-CQR (Adaptasi Daring)", "#262626", ""),
     ]
     for idx, (k, lbl, col, hatch) in enumerate(series_u):
         vals = [zs[l][k] * 100.0 for l in u_locs]

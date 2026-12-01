@@ -44,9 +44,13 @@ def add_formatted_runs(p, text, size=12, base_bold=False, base_italic=False):
     text = (text
             .replace("alpha_t+1", "{{sym}}α{{/sym}}{{sub}}t+1{{/sub}}")
             .replace("alpha_t", "{{sym}}α{{/sym}}{{sub}}t{{/sub}}")
+            .replace("(alpha - err,t-7)", "(α \u2212 err{{sub}}t-7{{/sub}})")
+            .replace("1 - alpha", "1 \u2212 α")
             .replace("alpha = ", "α = ")
             .replace("gamma = ", "γ = ")
             .replace("gamma x", "γ ×")
+            .replace("r <= -0,75", "{{i}}r{{/i}} ≤ \u22120,75")
+            .replace("r >= 0,75", "{{i}}r{{/i}} ≥ 0,75")
             .replace(" >= ", " ≥ ")
             .replace(" <= ", " ≤ ")
             .replace("Dr,t+7", "{{i}}D{{/i}}{{sub}}r,t+7{{/sub}}")
@@ -167,9 +171,11 @@ def set_table_borders(table):
         f'</w:tblBorders>'
     ))
 
-def add_academic_table(doc, caption, headers, rows, col_widths_cm=None, bold_last_row=False, note=None, left_cols=(0,)):
-    add_rich_paragraph(doc, caption, size=10.5, align=WD_ALIGN_PARAGRAPH.LEFT,
-                       line_spacing=1.15, space_before=10, space_after=4, keep_with_next=True)
+def add_academic_table(doc, caption, headers, rows, col_widths_cm=None, bold_last_row=False, note=None, left_cols=(0,), page_break_before=False):
+    p_cap = add_rich_paragraph(doc, caption, size=10.5, align=WD_ALIGN_PARAGRAPH.LEFT,
+                               line_spacing=1.15, space_before=10, space_after=4, keep_with_next=True)
+    if page_break_before:
+        p_cap.paragraph_format.page_break_before = True
     tbl = doc.add_table(rows=1 + len(rows), cols=len(headers))
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl.autofit = False
@@ -316,6 +322,16 @@ def build_manuscript():
     st = RES["stress_test_shift"]
     cb = RES["compute_benchmark"]
 
+    # Dynamic summary ranges for Abstrak & Kesimpulan
+    sn_covs = [v["ACI_coverage"] * 100.0 for v in sn.values()]
+    sn_nmaes = [v["NMAE_pct_TAW"] for v in sn.values()]
+    sn_r2s = [v["R2"] for v in sn.values()]
+    sn_prs = [v["PR_AUC"] for v in sn.values()]
+    zs_aci_covs = [v["ACI_coverage"] * 100.0 for v in zs["by_location"].values()]
+    zs_stat_covs = [v["Static_CQR_coverage"] * 100.0 for v in zs["by_location"].values()]
+    reg_mae_red_pct = (1.0 - rm["AGRI-CP (LightGBM)"]["MAE"] / ab["reg_raw_weather"]["MAE"]) * 100.0
+    reg_mae_inc_pct = (ab["reg_raw_weather"]["MAE"] / rm["AGRI-CP (LightGBM)"]["MAE"] - 1.0) * 100.0
+
     # ==============================================================
     # ABSTRAK & KATA KUNCI (Crisp 1-page fit, zero "menjamin", explicit FAO-56 proxy!)
     # ==============================================================
@@ -329,15 +345,21 @@ def build_manuscript():
         "fisika, bukan pengukuran sensor sawah langsung), LightGBM, {{i}}Delayed Adaptive Conformal Inference{{/i}} "
         "(ACI-CQR), dan klasifikasi selektif 3-zona Mondrian untuk memprediksi risiko stres air 7 hari ke depan (H+7). "
         "Evaluasi menggunakan arsip ERA5-Land (2015-2025) pada lima lumbung padi latih/uji serta tiga wilayah baru "
-        "{{i}}zero-shot{{/i}} lintas pulau (Ngawi, Karawang, Lampung Tengah) dengan pemisahan temporal berjeda 7 hari "
-        "({{i}}embargo gap{{/i}}) guna mencegah kebocoran target batas. Pada uji luar-sampel 2024-2025, AGRI-CP meraih "
-        "MAE terbaik " + f_id(rm["AGRI-CP (LightGBM)"]["MAE"]) + " mm (R2 " + f_id(rm["AGRI-CP (LightGBM)"]["R2"], 3)
-        + "), memangkas galat 27,5% dibanding fitur cuaca mentah (" + f_id(ab["reg_raw_weather"]["MAE"]) + " mm), dan "
-        "tetap stabil lintas lima rezim sensitivitas parameter FAO-56 (cakupan ACI 89,4-89,8%). Pada transfer wilayah "
-        "baru dan uji stres pergeseran La Nina ke El Nino 2023, Delayed ACI-CQR mengungguli Static CQR dengan menaikkan "
-        "cakupan jendela 90 hari terburuk dari 67,8% ke 75,6% serta menstabilkan cakupan wilayah baru di 87,7-89,8%. "
-        "Protokol 3-zona mencapai cakupan empiris 96,33% dan memangkas galat keputusan tegas 17,8% (akurasi 96,25%) "
-        "pada bundel luring 3,61 MB (latensi CPU 4,80 ms)."
+        "lintas pulau (Ngawi, Karawang, Lampung Tengah) dengan pemisahan temporal berjeda 7 hari ({{i}}embargo "
+        "gap{{/i}}) guna mencegah kebocoran target batas. Pada uji luar-sampel 2024-2025, AGRI-CP meraih MAE terbaik "
+        + f_id(rm["AGRI-CP (LightGBM)"]["MAE"]) + " mm (R2 " + f_id(rm["AGRI-CP (LightGBM)"]["R2"], 3)
+        + "), memangkas galat " + f_id(reg_mae_red_pct, 1) + "% dibanding fitur cuaca mentah ("
+        + f_id(ab["reg_raw_weather"]["MAE"]) + " mm), dan stabil lintas lima rezim sensitivitas parameter FAO-56 "
+        "yang dilatih ulang identik (cakupan ACI " + f_id(min(sn_covs), 1) + "-" + f_id(max(sn_covs), 1) + "%). "
+        "Pada transfer wilayah baru berbobot beku dengan adaptasi skalar daring Delayed ACI-CQR serta uji stres "
+        "pergeseran La Nina ke El Nino 2023, Delayed ACI-CQR mengangkat cakupan jendela terburuk 90 hari dari "
+        + f_id(st["Static CQR"]["worst_90d_coverage"] * 100, 1) + "% ke "
+        + f_id(st["Delayed ACI-CQR"]["worst_90d_coverage"] * 100, 1) + "% dan menstabilkan cakupan wilayah baru di "
+        + f_id(min(zs_aci_covs), 1) + "-" + f_id(max(zs_aci_covs), 1) + "%. Protokol 3-zona mencapai cakupan empiris "
+        + f_id(sc["marginal_coverage"] * 100) + "% dan memangkas galat keputusan tegas "
+        + f_id(sc["error_rate_reduction_pct"], 1) + "% (akurasi " + f_id(sc["decisive_singleton_accuracy"] * 100)
+        + "%) pada bundel luring " + f_id(cb["bundle_size_mb"]) + " MB (median latensi CPU "
+        + f_id(cb["single_inference_median_ms"]) + " ms)."
     )
     add_rich_paragraph(doc, abs_text, size=12, line_spacing=1.5, space_after=4)
     add_rich_paragraph(
@@ -539,15 +561,19 @@ def build_manuscript():
         "Pemilihan parameter FAO-56 seragam lintas lima wilayah pada eksperimen utama bertujuan menyediakan tolok ukur "
         "agronomi netral tanpa menyetel parameter secara subjektif karena tidak tersedianya peta tekstur tanah dan "
         "kalender tanam seragam per petak sawah. Namun, kondisi tanah dan fase pertumbuhan padi antarwilayah di "
-        "Indonesia jelas beragam. Oleh karena itu, penelitian ini secara khusus melaksanakan {{b}}analisis sensitivitas "
-        "parameter FAO-56{{/b}} pada lima skenario agronomi: tanah lempung berpasir retensi rendah (TAW = 80 mm; "
-        "RAW = 36 mm), standar lempung liat (TAW = 100 mm; RAW = 45 mm), tanah liat berat aluvial (TAW = 120 mm; "
-        "RAW = 54 mm), fase vegetatif awal (Kc = 0,90), serta fase generatif puncak pembungaan (Kc = 1,20). Pada "
-        "seluruh skenario, target prediksi adalah proksi Dr,t+7 (regresi) dan indikator stres air kritis biner "
-        "(Dr,t+7 > RAW). Guna memastikan generalisasi spasial murni ke wilayah baru, koordinat lintang dan bujur "
-        "dihapus dari fitur prediktor sehingga seluruh 31 fitur (13 fitur cuaca/elevasi/kalender dasar dan 18 fitur "
-        "proksi fisika-hidrologi seperti VPD, akumulasi hujan 3-30 hari, tren defisit, dan hari kering berturut-turut) "
-        "bersifat spasial-invarian dan ketat hanya memakai data hingga hari ke-t.",
+        "Indonesia jelas beragam. Oleh karena itu, penelitian ini melaksanakan {{b}}analisis sensitivitas parameter "
+        "FAO-56{{/b}} pada lima skenario agronomi: tanah lempung berpasir retensi rendah (TAW = 80 mm; RAW = 36 mm), "
+        "standar lempung liat (TAW = 100 mm; RAW = 45 mm), tanah liat berat aluvial (TAW = 120 mm; RAW = 54 mm), fase "
+        "vegetatif awal (Kc = 0,90), serta fase generatif puncak pembungaan (Kc = 1,20). Pada setiap skenario "
+        "sensitivitas, deret proksi harian FAO-56 direkonstruksi ulang sesuai pasangan (TAW, Kc) terkait, kemudian "
+        "seluruh rangkaian model AGRI-CP (regresi titik, kuantil, klasifikasi terkalibrasi Platt, dan Delayed ACI-CQR) "
+        "{{b}}dilatih dan dikalibrasi ulang dari awal{{/b}} menggunakan hiperparameter serta pemisahan temporal "
+        "berjeda 7 hari yang identik dengan eksperimen utama. Pada seluruh skenario, target prediksi adalah proksi "
+        "Dr,t+7 (regresi) dan indikator stres air kritis biner (Dr,t+7 > RAW). Guna memastikan generalisasi spasial "
+        "murni ke wilayah baru, koordinat lintang dan bujur dihapus dari fitur prediktor sehingga seluruh 31 fitur "
+        "(13 fitur cuaca/elevasi/kalender dasar dan 18 fitur proksi fisika-hidrologi seperti VPD, akumulasi hujan "
+        "3-30 hari, tren defisit, dan hari kering berturut-turut) bersifat spasial-invarian dan ketat hanya memakai "
+        "data hingga hari ke-t.",
         first_line_indent=1.0
     )
 
@@ -582,38 +608,54 @@ def build_manuscript():
     add_rich_paragraph(
         doc,
         "Agar realistis diterapkan di Balai Penyuluhan Pertanian (BPP) kecamatan dengan koneksi internet tidak stabil, "
-        "AGRI-CP dirancang dengan arsitektur {{b}}hibrida luring-utama ({{i}}offline-first store-and-forward{{/i}}){{/b}} "
-        "yang memisahkan komputasi lokal dari sinkronisasi data ringan: (1) {{b}}Inferensi dan Antarmuka 100% "
-        "Luring:{{/b}} bundel model terlatih (~3,6 MB) dan antarmuka kalkulator HTML/JavaScript tersimpan permanen di "
-        "komputer BPP sehingga pembuatan rekomendasi jadwal irigasi tidak memerlukan internet ataupun peladen awan; "
-        "(2) {{b}}Pembaruan Paket Cuaca Berlebar-Pita Rendah:{{/b}} sekali sehari atau mingguan, komputer BPP (atau "
-        "ponsel penyuluh saat berada di area sinyal 3G/4G) mengunduh berkas JSON/CSV agroklimat ringan berukuran di "
-        "bawah 50 KB per kecamatan (data prakiraan/analisis terbuka ERA5/BMKG ditambah catatan hujan penakar manual "
-        "setempat jika tersedia); dan (3) {{b}}Siklus Umpan Balik Kalibrasi Lokal Tunda 7 Hari:{{/b}} setiap kali "
-        "paket cuaca 7 hari terbaru masuk, skrip lokal secara otomatis menghitung proksi Dr,t aktual untuk hari ke-t, "
-        "mencocokkannya dengan interval prediksi yang tersimpan 7 hari lalu, memperoleh nilai err,t-7, lalu memperbarui "
-        "nilai alpha_t dan penyangga skor lokal dalam hitungan milidetik tanpa perlu melatih ulang pohon LightGBM.",
+        "AGRI-CP dirancang dengan arsitektur {{b}}hibrida luring-utama ({{/b}}{{bi}}offline-first "
+        "store-and-forward{{/bi}}{{b}}){{/b}} yang memisahkan komputasi lokal dari sinkronisasi data ringan serta "
+        "membedakan tegas sumber data latih dan data operasional harian. Karena arsip reanalisis ERA5-Land memiliki "
+        "jeda rilis sekitar lima hari, ERA5-Land digunakan khusus untuk pelatihan historis 11 tahun dan kalibrasi "
+        "awal. Untuk operasi harian di BPP, diterapkan empat mekanisme baku: (1) {{b}}Inferensi dan Antarmuka 100% "
+        "Luring:{{/b}} bundel model terlatih (~3,6 MB) dan antarmuka HTML/JavaScript tersimpan permanen di komputer "
+        "BPP sehingga penghitungan rekomendasi irigasi tidak memerlukan internet ataupun peladen awan; (2) {{b}}Sumber "
+        "Cuaca Operasional Harian Berlebar-Pita Rendah:{{/b}} sekali sehari atau mingguan saat sinyal 3G/4G tersedia, "
+        "komputer BPP (atau ponsel penyuluh) mengunduh berkas JSON/CSV ringan (< 50 KB per kecamatan) dari umpan "
+        "cuaca terbuka dekat-waktu-nyata (data observasi/prakiraan terbuka BMKG atau API ECMWF IFS/Open-Meteo "
+        "Forecast) yang dipadukan dengan catatan hujan penakar manual BPP guna memperbarui proksi Dr,t hari berjalan; "
+        "(3) {{b}}Siklus Umpan Balik Kalibrasi Lokal Tunda 7 Hari:{{/b}} setelah realisasi cuaca tujuh hari terbaru "
+        "tervalidasi (dari observasi BMKG/penakar lokal atau pembaruan ERA5-Land tunda), skrip lokal mencocokkannya "
+        "dengan interval prediksi tujuh hari sebelumnya untuk memperoleh err,t-7, lalu memperbarui nilai alpha_t dan "
+        "penyangga skor lokal dalam hitungan milidetik tanpa melatih ulang pohon LightGBM; dan (4) {{b}}Protokol "
+        "Cadangan Keterlambatan Pembaruan Data ({{/b}}{{bi}}Graceful Degradation{{/bi}}{{b}}):{{/b}} apabila sinkronisasi "
+        "internet tertunda 1-2 hari, sistem tetap berjalan memakai prakiraan 7 hari terakhir yang tersimpan di "
+        "{{i}}cache{{/i}} lokal dengan penanda status tertunda; jika keterlambatan melampaui 3 hari tanpa masukan "
+        "penakar hujan manual BPP, pembaruan daring alpha_t dibekukan ({{i}}freeze{{/i}}) agar kalibrasi tidak "
+        "menyimpang oleh data usang dan keluaran otomatis dieskalasi ke Zona 3 (Verifikasi PPL) disertai peringatan "
+        "data kedaluwarsa hingga sinkronisasi pulih.",
         first_line_indent=1.0
     )
 
-    add_subsection_heading(doc, "4. Pemisahan Temporal Berjeda 7 Hari (Anti-Leakage) dan Protokol Uji Stres")
+    add_subsection_heading(doc, "4. Pemisahan Temporal Berjeda 7 Hari (Anti-Leakage), Block Bootstrap, dan Uji Stres")
     add_rich_paragraph(
         doc,
         "Karena target prediksi berhorizon H+7, pemisahan kronologis sederhana berdasarkan tanggal fitur semata masih "
         "berpotensi menimbulkan kebocoran batas ({{i}}boundary target leakage{{/i}}) selama 7 hari terakhir partisi "
         "latih (25-31 Desember 2021, yang target H+7-nya jatuh pada 1-7 Januari 2022) maupun 7 hari terakhir partisi "
         "kalibrasi (25-31 Desember 2023, yang targetnya masuk ke awal 2024). Untuk menutup celah tersebut sepenuhnya, "
-        "diterapkan {{b}}jeda penyangga 7 hari ({{i}}7-day purge/embargo gap{{/i}}){{/b}} di setiap batas partisi: "
-        "himpunan latih dibatasi hingga 24 Desember 2021 (tanggal target maksimum tepat 31 Desember 2021; N = 12.605), "
-        "himpunan kalibrasi mencakup 1 Januari 2022 hingga 24 Desember 2023 (tanggal target maksimum tepat 31 Desember "
-        "2023; N = 3.615), dan himpunan uji luar-sampel dimulai 1 Januari 2024 hingga akhir 2025 (N = 3.620), dengan "
-        "70 baris perbatasan dibuang secara terprogram. Selain pembandingan terhadap empat model baku (Persistensi, "
-        "Ridge/Logistik, {{i}}Random Forest{{/i}}, MLP) dan uji ablasi fitur (13 fitur cuaca dasar vs 31 fitur lengkap) "
-        "berbasis {{i}}bootstrap{{/i}} 1.000 ulangan, dijalankan dua pengujian ketahanan tambahan: (a) {{b}}uji transfer "
-        "spasial zero-shot{{/b}} pada 2.172 hari uji (2024-2025) di Ngawi, Karawang, dan Lampung Tengah tanpa pelatihan "
-        "ulang; serta (b) {{b}}uji stres pergeseran iklim ekstrem{{/b}} dengan melatih model pada 2015-2019, "
-        "mengkalibrasi hanya pada tahun basah La Nina (2020-2022), lalu mengujinya pada tahun kekeringan berat El Nino "
-        "2023 (juga dengan jeda penyangga 7 hari antarpartisi).",
+        "diterapkan {{b}}jeda penyangga 7 hari ({{/b}}{{bi}}7-day purge/embargo gap{{/bi}}{{b}}){{/b}} di setiap batas "
+        "partisi: himpunan latih dibatasi hingga 24 Desember 2021 (tanggal target maksimum tepat 31 Desember 2021; "
+        "N = 12.605), himpunan kalibrasi mencakup 1 Januari 2022 hingga 24 Desember 2023 (tanggal target maksimum "
+        "tepat 31 Desember 2023; N = 3.615), dan himpunan uji luar-sampel dimulai 1 Januari 2024 hingga akhir 2025 "
+        "(N = 3.620), dengan 70 baris perbatasan dibuang secara terprogram. Untuk memperhitungkan autokorelasi "
+        "temporal deret waktu defisit air harian, interval kepercayaan 95% seluruh metrik dihitung menggunakan "
+        "{{b}}Moving Block Bootstrap per lokasi{{/b}} (panjang blok 14 hari, 1.000 ulangan) menggantikan pengambilan "
+        "sampel acak independen. Selain pembandingan terhadap empat model baku (Persistensi, Ridge/Logistik, "
+        "{{i}}Random Forest{{/i}}, MLP) dan uji ablasi fitur (13 fitur cuaca dasar vs 31 fitur lengkap), dijalankan "
+        "dua pengujian ketahanan tambahan: (a) {{b}}evaluasi lintas wilayah pada 3 kabupaten baru{{/b}} (2.172 hari "
+        "uji 2024-2025 di Ngawi, Karawang, dan Lampung Tengah) yang secara tegas memisahkan {{b}}transfer zero-shot "
+        "berbobot beku{{/b}} (bobot pohon LightGBM, kalibrator Platt, ambang Static CQR, dan ambang 3-zona Mondrian "
+        "dibekukan penuh dari 5 wilayah latih tanpa pelatihan ulang) dari {{b}}adaptasi pascapelatihan daring Delayed "
+        "ACI-CQR{{/b}} (bobot LightGBM tetap beku, hanya parameter skalar alpha_t dan penyangga skor yang menyesuaikan "
+        "secara kausal memakai umpan balik cuaca tunda 7 hari di wilayah baru); serta (b) {{b}}uji stres pergeseran "
+        "iklim ekstrem{{/b}} dengan melatih model pada 2015-2019, mengkalibrasi hanya pada tahun basah La Nina "
+        "(2020-2022), lalu mengujinya pada tahun kekeringan berat El Nino 2023 (juga dengan jeda penyangga 7 hari).",
         first_line_indent=1.0
     )
 
@@ -626,21 +668,28 @@ def build_manuscript():
     add_rich_paragraph(
         doc,
         "Setelah penerapan jeda penyangga 7 hari dan penghapusan koordinat lintang/bujur agar model belajar dari "
-        "hubungan fisika-iklim murni, AGRI-CP justru mencapai akurasi luar-sampel yang lebih tajam. Sebagaimana "
-        "tersaji pada {{b}}Tabel 2{{/b}} dan {{b}}Gambar 2(a){{/b}}, AGRI-CP meraih galat regresi terendah pada data "
-        "uji 2024-2025 (N = 3.620) dengan MAE " + f_id(rm["AGRI-CP (LightGBM)"]["MAE"]) + " mm (95% CI: "
-        + f_id(rm["AGRI-CP (LightGBM)"]["MAE_ci95"][0]) + "-" + f_id(rm["AGRI-CP (LightGBM)"]["MAE_ci95"][1])
-        + " mm), RMSE " + f_id(rm["AGRI-CP (LightGBM)"]["RMSE"]) + " mm, dan R2 sebesar "
-        + f_id(rm["AGRI-CP (LightGBM)"]["R2"], 3) + ", mengungguli Persistensi (MAE "
+        "hubungan fisika-iklim murni, AGRI-CP mencapai akurasi luar-sampel terbaik di antara seluruh pembanding. "
+        "Sebagaimana tersaji pada {{b}}Tabel 2{{/b}} dan {{b}}Gambar 2(a){{/b}}, AGRI-CP meraih galat regresi "
+        "terendah pada data uji 2024-2025 (N = 3.620) dengan MAE " + f_id(rm["AGRI-CP (LightGBM)"]["MAE"])
+        + " mm (95% CI Moving Block Bootstrap: " + f_id(rm["AGRI-CP (LightGBM)"]["MAE_ci95"][0]) + "-"
+        + f_id(rm["AGRI-CP (LightGBM)"]["MAE_ci95"][1]) + " mm), RMSE " + f_id(rm["AGRI-CP (LightGBM)"]["RMSE"])
+        + " mm, dan R2 sebesar " + f_id(rm["AGRI-CP (LightGBM)"]["R2"], 3) + ", mengungguli Persistensi (MAE "
         + f_id(rm["Persistensi"]["MAE"]) + " mm), Ridge (" + f_id(rm["Ridge Regression"]["MAE"]) + " mm), "
         "{{i}}Random Forest{{/i}} (" + f_id(rm["Random Forest"]["MAE"]) + " mm), dan MLP ("
         + f_id(rm["MLP Neural Net"]["MAE"]) + " mm). Uji ablasi memperlihatkan peran krusial penyisipan proksi fisika "
-        "FAO-56: ketika 18 fitur neraca air dan memori hidrologi dihapus, galat MAE melonjak sebesar 37,9% menjadi "
-        + f_id(ab["reg_raw_weather"]["MAE"]) + " mm (R2 merosot dari 0,891 menjadi 0,801) dan galat probabilitas "
-        "{{i}}Brier Score{{/i}} klasifikasi meningkat tajam dari 0,0348 menjadi 0,0610. Pada klasifikasi stres kritis "
-        "({{b}}Gambar 2(b){{/b}}), AGRI-CP terkalibrasi Platt mencatat kualitas kalibrasi probabilitas terbaik di antara "
-        "seluruh model (Brier 0,0348; ECE 0,0097) dengan PR-AUC 0,978 dan F1 0,947, sebanding dengan Regresi Logistik "
-        "(PR-AUC 0,979; F1 0,948) karena struktur fitur fisika FAO-56 membuat batas keputusan stres air terpisah jelas.",
+        "FAO-56: ketika 18 fitur neraca air dan memori hidrologi dihapus, galat MAE melonjak sebesar "
+        + f_id(reg_mae_inc_pct, 1) + "% menjadi " + f_id(ab["reg_raw_weather"]["MAE"]) + " mm (R2 merosot dari "
+        + f_id(rm["AGRI-CP (LightGBM)"]["R2"], 3) + " menjadi " + f_id(ab["reg_raw_weather"]["R2"], 3) + ") dan galat "
+        "probabilitas {{i}}Brier Score{{/i}} klasifikasi meningkat tajam dari "
+        + f_id(cm["AGRI-CP (Calibrated LightGBM)"]["Brier"], 4) + " menjadi "
+        + f_id(ab["cls_raw_weather"]["Brier"], 4) + ". Pada klasifikasi stres kritis ({{b}}Gambar 2(b){{/b}}), "
+        "AGRI-CP terkalibrasi Platt mencatat kualitas kalibrasi probabilitas terbaik di antara seluruh model (Brier "
+        + f_id(cm["AGRI-CP (Calibrated LightGBM)"]["Brier"], 4) + "; ECE "
+        + f_id(cm["AGRI-CP (Calibrated LightGBM)"]["ECE"], 4) + ") dengan PR-AUC "
+        + f_id(cm["AGRI-CP (Calibrated LightGBM)"]["PR_AUC"], 3) + " dan F1 "
+        + f_id(cm["AGRI-CP (Calibrated LightGBM)"]["F1"], 3) + ", sebanding dengan Regresi Logistik (PR-AUC "
+        + f_id(cm["Logistic Regression"]["PR_AUC"], 3) + "; F1 " + f_id(cm["Logistic Regression"]["F1"], 3)
+        + ") karena struktur fitur fisika FAO-56 membuat batas keputusan stres air terpisah jelas.",
         first_line_indent=1.0
     )
 
@@ -682,7 +731,7 @@ def build_manuscript():
         ],
         col_widths_cm=[4.0, 3.1, 1.6, 1.2, 1.5, 1.6, 3.2],
         bold_last_row=True,
-        note="Catatan: Hasil eksperimen komputasi Python pada target proksi FAO-56 ERA5-Land 2024-2025 dengan jeda penyangga 7 hari antarpartisi (bootstrap 1.000 ulangan)."
+        note="Catatan: Hasil eksperimen komputasi Python pada target proksi FAO-56 ERA5-Land 2024-2025 dengan jeda penyangga 7 hari antarpartisi; interval kepercayaan 95% dihitung melalui Moving Block Bootstrap per lokasi (panjang blok 14 hari, 1.000 ulangan)."
     )
 
     add_academic_figure(
@@ -755,14 +804,19 @@ def build_manuscript():
         "sistem dihadapkan pada {{b}}guncangan rezim iklim dan pergeseran spasial{{/b}} ({{b}}Tabel 3{{/b}} dan "
         "{{b}}Gambar 5(b){{/b}}). Pada skenario kalibrasi tahun basah La Nina (2020-2022) lalu diuji pada tahun "
         "kekeringan berat El Nino 2023, cakupan pada jendela terburuk 90 hari berturut-turut (ukuran risiko kegagalan "
-        "satu musim tanam penuh!) merosot drastis hingga 40,0% pada kuantil mentah dan 67,8% pada Static CQR karena "
-        "ambang kuantil statis tidak mampu menyesuaikan diri terhadap kekeringan berkepanjangan. Sebaliknya, "
+        "satu musim tanam penuh) merosot drastis hingga " + f_id(st["Raw Quantile"]["worst_90d_coverage"] * 100, 1)
+        + "% pada kuantil mentah dan " + f_id(st["Static CQR"]["worst_90d_coverage"] * 100, 1) + "% pada Static CQR "
+        "karena ambang kuantil statis tidak mampu menyesuaikan diri terhadap kekeringan berkepanjangan. Sebaliknya, "
         "Delayed ACI-CQR secara otomatis mendeteksi akumulasi galat dan mengangkat cakupan jendela terburuk 90 hari "
-        "menjadi {{b}}75,6% (+7,8 poin persentase di atas Static CQR){{/b}}, dengan tambahan lebar interval yang sangat "
-        "terkendali (31,59 mm vs 29,92 mm). Dengan demikian, rekomendasi operasional yang proporsional adalah: Static "
-        "CQR memadai untuk tahun iklim stasioner di kabupaten yang sudah lama terkalibrasi, sedangkan Delayed ACI-CQR "
-        "jauh lebih aman bagi sistem ketahanan pangan nasional karena memberikan proteksi adaptif pada puncak anomali "
-        "El Nino maupun saat diperluas ke kabupaten baru.",
+        "menjadi {{b}}" + f_id(st["Delayed ACI-CQR"]["worst_90d_coverage"] * 100, 1) + "% (+"
+        + f_id((st["Delayed ACI-CQR"]["worst_90d_coverage"] - st["Static CQR"]["worst_90d_coverage"]) * 100, 1)
+        + " poin persentase di atas Static CQR){{/b}}, dengan tambahan lebar interval yang terkendali ("
+        + f_id(st["Delayed ACI-CQR"]["mpiw_mm"]) + " mm vs " + f_id(st["Static CQR"]["mpiw_mm"]) + " mm). Dengan "
+        "demikian, rekomendasi operasional yang proporsional adalah: Static CQR memadai untuk tahun iklim stasioner "
+        "di kabupaten yang sudah lama terkalibrasi, sedangkan Delayed ACI-CQR lebih tangguh dan lebih sesuai sebagai "
+        "opsi kehati-hatian pada anomali iklim ekstrem maupun perluasan ke kabupaten baru, meskipun cakupan terburuk "
+        "90 hari (" + f_id(st["Delayed ACI-CQR"]["worst_90d_coverage"] * 100, 1) + "%) tetap berada di bawah target "
+        "nominal 90% sehingga masih memerlukan verifikasi lapangan pada fase transisi kekeringan ekstrem.",
         first_line_indent=1.0
     )
 
@@ -774,22 +828,37 @@ def build_manuscript():
         width_inches=6.2
     )
 
-    add_subsection_heading(doc, "3. Evaluasi 5 Wilayah Latih, Transfer Zero-Shot 3 Wilayah Baru, dan Protokol 3-Zona")
+    add_subsection_heading(doc, "3. Evaluasi 5 Wilayah Latih, Transfer Wilayah Baru (Zero-Shot Beku vs Adaptasi ACI), dan Protokol 3-Zona")
     add_rich_paragraph(
         doc,
         "Hasil evaluasi regional pada {{b}}Tabel 4{{/b}} dan {{b}}Gambar 4(a){{/b}} menunjukkan kinerja yang konsisten "
-        "di kelima wilayah latih (MAE 6,01 mm di Lamongan hingga 9,51 mm di Pinrang; cakupan ACI rapat pada "
-        "87,4-90,2%). Lebih penting lagi, pengujian {{b}}transfer spasial zero-shot{{/b}} pada 2.172 hari uji di tiga "
-        "kabupaten baru yang sama sekali tidak ada pada data latih maupun kalibrasi ({{b}}Tabel 4{{/b}} bagian bawah "
-        "dan {{b}}Gambar 5(a){{/b}}) mengonfirmasi kemampuan generalisasi lintas pulau AGRI-CP. Tanpa pelatihan ulang "
-        "sedikit pun, model mencatat MAE 8,08 mm (PR-AUC 0,979) di Lampung Tengah (Pulau Sumatera), MAE 8,62 mm "
-        "(PR-AUC 0,963) di Karawang, dan MAE 9,81 mm (PR-AUC 0,957) di Ngawi, dengan agregat tiga wilayah baru "
-        "MAE " + f_id(zs["aggregate"]["MAE_mm"]) + " mm (R2 " + f_id(zs["aggregate"]["R2"], 3) + "; PR-AUC "
-        + f_id(zs["aggregate"]["PR_AUC"], 3) + "). Di wilayah baru ini pula keunggulan Delayed ACI-CQR atas Static CQR "
-        "tampak jelas: Static CQR mengalami ketidakstabilan cakupan sebesar 11,1 poin persentase (kekurangan cakupan "
-        "parah 83,1% di Ngawi namun berlebih 94,2% di Lampung Tengah), sedangkan Delayed ACI-CQR menyesuaikan diri "
-        "secara daring di lokasi baru hingga memulihkan Ngawi ke 87,7% dan menstabilkan seluruh tiga wilayah baru pada "
-        "rentang ketat {{b}}87,7-89,8%{{/b}} (selisih hanya 2,1 poin).",
+        "di kelima wilayah latih (MAE " + f_id(rp["Lamongan"]["MAE_mm"]) + " mm di Lamongan hingga "
+        + f_id(rp["Pinrang"]["MAE_mm"]) + " mm di Pinrang; cakupan ACI rapat pada "
+        + f_id(min(v["ACI_coverage"]*100 for v in rp.values()), 1) + "-"
+        + f_id(max(v["ACI_coverage"]*100 for v in rp.values()), 1) + "%). Lebih penting lagi, pengujian pada 2.172 "
+        "hari uji di tiga kabupaten baru lintas pulau yang sama sekali tidak masuk data latih maupun kalibrasi "
+        "({{b}}Tabel 4{{/b}} bagian bawah dan {{b}}Gambar 5(a){{/b}}) membedakan secara tegas dua mekanisme transfer. "
+        "Pertama, pada mode {{b}}transfer zero-shot berbobot beku{{/b}} (tanpa pelatihan ulang bobot pohon LightGBM, "
+        "tanpa kalibrasi ulang Platt, dan tanpa penyesuaian ambang di wilayah baru), model langsung mencatat MAE "
+        + f_id(zs["by_location"]["Lampung Tengah"]["MAE_mm"]) + " mm (PR-AUC "
+        + f_id(zs["by_location"]["Lampung Tengah"]["PR_AUC"], 3) + ") di Lampung Tengah (Pulau Sumatera), MAE "
+        + f_id(zs["by_location"]["Karawang"]["MAE_mm"]) + " mm (PR-AUC "
+        + f_id(zs["by_location"]["Karawang"]["PR_AUC"], 3) + ") di Karawang, dan MAE "
+        + f_id(zs["by_location"]["Ngawi"]["MAE_mm"]) + " mm (PR-AUC "
+        + f_id(zs["by_location"]["Ngawi"]["PR_AUC"], 3) + ") di Ngawi, dengan agregat tiga wilayah baru MAE "
+        + f_id(zs["aggregate"]["MAE_mm"]) + " mm (R2 " + f_id(zs["aggregate"]["R2"], 3) + "; PR-AUC "
+        + f_id(zs["aggregate"]["PR_AUC"], 3) + "). Namun, ketika ketidakpastian dievaluasi pada mode beku murni, "
+        "Static CQR mengalami dispersi cakupan spasial sebesar "
+        + f_id(round(max(zs_stat_covs), 1) - round(min(zs_stat_covs), 1), 1) + " poin persentase (kekurangan cakupan "
+        + f_id(zs["by_location"]["Ngawi"]["Static_CQR_coverage"]*100, 1) + "% di Ngawi namun berlebih "
+        + f_id(zs["by_location"]["Lampung Tengah"]["Static_CQR_coverage"]*100, 1) + "% di Lampung Tengah). Kedua, "
+        "melalui {{b}}adaptasi pascapelatihan daring Delayed ACI-CQR{{/b}}, seluruh bobot pohon LightGBM tetap dibekukan "
+        "penuh (nol pelatihan ulang), tetapi parameter skalar alpha_t dan penyangga skor menyesuaikan secara kausal "
+        "menggunakan umpan balik proksi cuaca tunda 7 hari dari wilayah baru tersebut. Hasilnya, cakupan di Ngawi "
+        "pulih ke " + f_id(zs["by_location"]["Ngawi"]["ACI_coverage"]*100, 1) + "% dan stabilitas lintas ketiga "
+        "kabupaten baru menyempit ketat pada rentang {{b}}" + f_id(min(zs_aci_covs), 1) + "-"
+        + f_id(max(zs_aci_covs), 1) + "%{{/b}} (selisih hanya "
+        + f_id(max(zs_aci_covs) - min(zs_aci_covs), 1) + " poin).",
         first_line_indent=1.0
     )
 
@@ -833,7 +902,7 @@ def build_manuscript():
         ],
         col_widths_cm=[4.2, 1.4, 1.2, 1.4, 1.5, 1.7, 1.6, 1.6, 1.6],
         bold_last_row=True,
-        note="Catatan: Tiga wilayah baru (724 hari uji per kabupaten, N = 2.172) tidak pernah masuk data latih (2015-2021) maupun kalibrasi (2022-2023)."
+        note="Catatan: Tiga wilayah baru (724 hari uji per kabupaten, N = 2.172) tidak pernah masuk data latih (2015-2021) maupun kalibrasi (2022-2023). Kolom MAE, R2, PR-AUC, Raw Cov, Static CQR, dan Zona 3 menggunakan model berbobot beku penuh (zero-shot murni), sedangkan kolom ACI Cov mempertahankan bobot LightGBM beku sembari memperbarui parameter skalar alpha_t secara daring dari umpan balik cuaca tunda 7 hari di wilayah baru."
     )
 
     add_rich_paragraph(
@@ -872,12 +941,22 @@ def build_manuscript():
         doc,
         "Untuk menjawab keragaman karakteristik tanah dan fase tumbuh padi antarwilayah, {{b}}Tabel 5{{/b}} menyajikan "
         "hasil analisis sensitivitas terhadap variasi kapasitas air tanah (TAW 80-120 mm) dan koefisien tanaman "
-        "(Kc 0,90-1,20). Seluruh lima skenario memperlihatkan stabilitas tinggi: galat relatif terhadap kapasitas air "
-        "tanah (NMAE) bertahan sempit pada kisaran 7,1% hingga 9,8% TAW, R2 berada pada rentang 0,853 hingga 0,916, "
-        "PR-AUC klasifikasi bertahan di 0,964 hingga 0,983, dan cakupan empiris Delayed ACI-CQR sangat stabil pada "
-        "89,4% hingga 89,8%. Temuan ini menunjukkan bahwa meskipun parameter lokal sawah bergeser akibat perbedaan "
-        "tekstur tanah berpasir vs liat berat maupun perpindahan fase vegetatif ke generatif, arsitektur AGRI-CP "
-        "mampu mempertahankan kualitas prediksi dan kalibrasi ketidakpastian secara konsisten.",
+        "(Kc 0,90-1,20). Pada setiap skenario, rangkaian model AGRI-CP (LightGBM titik, kuantil, klasifikasi "
+        "terkalibrasi Platt, dan Delayed ACI-CQR) dilatih serta dikalibrasi ulang dari awal menggunakan hiperparameter "
+        "dan pemisahan temporal berjeda 7 hari yang identik dengan eksperimen utama, sehingga baris skenario dasar "
+        "({{i}}Standar Lempung Liat{{/i}}) mereproduksi hasil {{b}}Tabel 2{{/b}} dan {{b}}Tabel 3{{/b}} secara persis "
+        "(MAE " + f_id(sn["Standar Lempung Liat (TAW=100, Kc=1,05)"]["MAE_mm"]) + " mm; R2 "
+        + f_id(sn["Standar Lempung Liat (TAW=100, Kc=1,05)"]["R2"], 3) + "; PR-AUC "
+        + f_id(sn["Standar Lempung Liat (TAW=100, Kc=1,05)"]["PR_AUC"], 3) + "; cakupan ACI "
+        + f_id(sn["Standar Lempung Liat (TAW=100, Kc=1,05)"]["ACI_coverage"] * 100, 1) + "%). Seluruh lima skenario "
+        "memperlihatkan stabilitas tinggi: galat relatif terhadap kapasitas air tanah (NMAE) bertahan sempit pada "
+        "kisaran " + f_id(min(sn_nmaes), 1) + "% hingga " + f_id(max(sn_nmaes), 1) + "% TAW, R2 berada pada rentang "
+        + f_id(min(sn_r2s), 3) + " hingga " + f_id(max(sn_r2s), 3) + ", PR-AUC klasifikasi bertahan di "
+        + f_id(min(sn_prs), 3) + " hingga " + f_id(max(sn_prs), 3) + ", dan cakupan empiris Delayed ACI-CQR sangat "
+        "stabil pada " + f_id(min(sn_covs), 1) + "% hingga " + f_id(max(sn_covs), 1) + "%. Temuan ini menunjukkan "
+        "bahwa meskipun parameter lokal sawah bergeser akibat perbedaan tekstur tanah berpasir vs liat berat maupun "
+        "perpindahan fase vegetatif ke generatif, arsitektur AGRI-CP mampu mempertahankan kualitas prediksi dan "
+        "kalibrasi ketidakpastian secara konsisten.",
         first_line_indent=1.0
     )
 
@@ -899,16 +978,19 @@ def build_manuscript():
         sens_rows,
         col_widths_cm=[5.3, 1.5, 1.5, 2.5, 1.4, 1.8, 2.2],
         bold_last_row=False,
-        note="Catatan: Seluruh skenario dievaluasi pada data uji 2024-2025 dengan jeda penyangga 7 hari yang identik."
+        note="Catatan: Pada setiap skenario, seri proksi FAO-56 dihitung ulang dan seluruh rangkaian model AGRI-CP (LightGBM + Platt + Delayed ACI-CQR) dilatih serta dikalibrasi ulang dengan hiperparameter dan jeda penyangga 7 hari yang identik dengan eksperimen utama (2024-2025)."
     )
 
     add_subsection_heading(doc, "5. Kelayakan Komputasi Luring, Rincian Biaya Pilot Kecamatan, dan Jalur Implementasi")
     add_rich_paragraph(
         doc,
-        "Pengukuran langsung pada perangkat CPU standar tanpa kartu grafis mencatat waktu latih model titik LightGBM "
-        "hanya " + f_id(cb["train_time_point_sec"]) + " detik, ukuran total bundel empat model beserta kalibrator "
-        "hanya " + f_id(cb["bundle_size_mb"]) + " MB (3.697 KB), dan median latensi inferensi tunggal sebesar "
-        + f_id(cb["single_inference_median_ms"]) + " ms (persentil ke-95 sebesar "
+        "Pengukuran langsung dilaksanakan pada perangkat CPU laptop konsumen standar tanpa akselerasi kartu grafis, "
+        "yakni prosesor " + cb["cpu_model"] + ", RAM " + f_id(cb["ram_gb"], 1) + " GB, menggunakan Python "
+        + cb["python_version"] + ", LightGBM " + cb["lightgbm_version"] + ", dan scikit-learn " + cb["sklearn_version"]
+        + ". Waktu latih model titik LightGBM tercatat hanya " + f_id(cb["train_time_point_sec"]) + " detik, ukuran "
+        "total bundel empat model beserta kalibrator hanya " + f_id(cb["bundle_size_mb"]) + " MB ("
+        + f_id(cb["bundle_size_kb"], 0) + " KB), dan median latensi inferensi tunggal (500 kali eksekusi berurutan) "
+        "sebesar " + f_id(cb["single_inference_median_ms"]) + " ms (persentil ke-95 sebesar "
         + f_id(cb["single_inference_p95_ms"]) + " ms). Perlu dibedakan tegas antara waktu komputasi AI (< 10 ms per "
         "kecamatan) dan waktu respons fisik lapangan (koordinasi pembukaan pintu irigasi tersier P3A atau penjadwalan "
         "pompa kelompok tani selama 1-3 hari), sehingga jendela prakiraan H+7 menyediakan bantalan operasional yang "
@@ -922,14 +1004,19 @@ def build_manuscript():
         "rancangan awal biaya percontohan ({{i}}CAPEX pilot{{/i}}) dan operasional tahunan ({{i}}OPEX{{/i}}) untuk satu "
         "Balai Penyuluhan Pertanian (BPP) tingkat kecamatan yang melayani 10-15 desa (~2.500 hektare sawah). Total "
         "estimasi CAPEX pilot berada pada Rp 21.500.000 per kecamatan (setara ~Rp 8.600 per hektare sekali investasi) "
-        "dengan OPEX tahunan Rp 2.600.000 per tahun (~Rp 1.040/ha/tahun), sehingga biaya marginal yang dibebankan ke "
-        "petani gurem mendekati nol. Sebagai perbandingan rancangan, pengadaan node sensor kelembapan tanah IoT "
-        "konvensional beserta panel surya dan pemeliharaan lapangan lazimnya membutuhkan Rp 2,5-5,0 juta per unit "
-        "hamparan (atau ratusan juta rupiah untuk cakupan satu kecamatan) dan rentan rusak atau hilang di sawah "
-        "(Satria et al., 2025; Dibbern et al., 2024). Implementasi AGRI-CP tidak memerlukan pembentukan lembaga baru: "
-        "eksekusi cukup memanfaatkan jaringan BPP dan PPL di bawah Kementerian Pertanian sebagai pemilik kewenangan "
-        "operasional, dengan dukungan koordinasi kebijakan Kementerian Koordinator Bidang Perekonomian serta "
-        "pendampingan validasi oleh perguruan tinggi daerah dan pengurus P3A.",
+        "dengan OPEX tahunan Rp 2.600.000 per tahun (~Rp 1.040/ha/tahun). Perlu ditegaskan secara transparan bahwa "
+        "asumsi {{b}}biaya langsung Rp 0 bagi petani gurem{{/b}} bergantung pada skema pembiayaan publik/institusional, "
+        "yakni CAPEX pilot dan OPEX BPP ditanggung melalui anggaran rutin penyuluhan pemerintah daerah/pusat "
+        "(APBD/APBN Dinas Pertanian), Dana Desa, atau kemitraan perguruan tinggi/CSR, mengingat sistem dijalankan pada "
+        "perangkat BPP yang telah ada. Apabila suatu wilayah memilih skema iuran swadaya Gapoktan/P3A secara penuh "
+        "untuk menutup OPEX tahunan, beban patungan tetap sangat ringan (~Rp 1.040/ha/tahun atau sekitar Rp 520 per "
+        "petani per tahun untuk penguasaan lahan gurem 0,5 ha). Sebagai perbandingan rancangan, pengadaan node sensor "
+        "kelembapan tanah IoT konvensional beserta panel surya dan pemeliharaan lapangan lazimnya membutuhkan "
+        "Rp 2,5-5,0 juta per unit hamparan (atau ratusan juta rupiah untuk cakupan satu kecamatan) dan rentan rusak "
+        "atau hilang di sawah (Satria et al., 2025; Dibbern et al., 2024). Implementasi AGRI-CP tidak memerlukan "
+        "pembentukan lembaga baru: eksekusi memanfaatkan jaringan BPP dan PPL di bawah Kementerian Pertanian sebagai "
+        "pemilik kewenangan operasional, dengan dukungan koordinasi kebijakan Kementerian Koordinator Bidang "
+        "Perekonomian serta pendampingan validasi oleh perguruan tinggi daerah dan pengurus P3A.",
         first_line_indent=1.0
     )
 
@@ -945,27 +1032,31 @@ def build_manuscript():
             ["Subtotal CAPEX Pilot (Investasi Awal Tahun ke-1)", "-", "-", "21.500.000", "Setara ~Rp 8.600/ha untuk cakupan 2.500 ha sawah"],
             ["OPEX 1: Paket Data Internet Ringan Sinkronisasi BPP (< 50 KB/hari)", "12 bulan", "100.000", "1.200.000", "Koneksi seluler 3G/4G dasar untuk unduh cuaca & kirim WA"],
             ["OPEX 2: Pemeliharaan Alat Verifikasi Manual & Kalibrasi Tahunan", "1 paket/thn", "1.400.000", "1.400.000", "Penggantian pipa/penakar rusak & audit kuantil tahunan"],
-            ["Subtotal OPEX Operasional Tahunan (Mulai Tahun ke-1)", "-", "-", "2.600.000", "Setara ~Rp 1.040/ha/tahun; biaya petani gurem Rp 0"],
+            ["Subtotal OPEX Operasional Tahunan (Mulai Tahun ke-1)", "-", "-", "2.600.000", "Setara ~Rp 1.040/ha/thn (Rp 0 bagi petani jika didanai APBD/APBN/CSR)"],
         ],
         col_widths_cm=[5.2, 1.8, 2.3, 2.3, 4.6],
         bold_last_row=False,
         left_cols=(0, 4),
-        note="Catatan: Seluruh angka merupakan Estimasi Rancangan Awal berbasis asumsi harga pasar lokal Indonesia (belum divalidasi melalui pengadaan lapangan riil)."
+        page_break_before=True,
+        note="Catatan: Seluruh angka merupakan Estimasi Rancangan Awal berbasis asumsi harga pasar lokal Indonesia (belum divalidasi pengadaan riil). Asumsi biaya langsung petani Rp 0 berlaku bila CAPEX/OPEX BPP dibiayai melalui anggaran publik (APBD/APBN Dinas Pertanian, Dana Desa) atau hibah kemitraan; bila swadaya Gapoktan penuh, OPEX setara ~Rp 520/petani/tahun untuk lahan 0,5 ha."
     )
 
     add_subsection_heading(doc, "6. Keterbatasan Penelitian, Titik Gagal, dan Syarat Stop/Go Uji Lapangan")
     add_rich_paragraph(
         doc,
         "Secara objektif, terdapat empat keterbatasan utama yang wajib dicatat sebelum operasionalisasi luas. Pertama, "
-        "seluruh pengujian saat ini menggunakan target proksi neraca air FAO-56 berbasis grid ERA5-Land (~9 km), "
-        "bukan pengukuran kelembapan tanah langsung di petak sawah; hujan konvektif lokal skala sub-kilometer dan "
-        "variasi perkolasi tanah antarpetak dapat menimbulkan selisih dengan kondisi lapangan (Irwandi et al., 2023). "
+        "seluruh pengujian saat ini menggunakan target proksi neraca air FAO-56 berbasis grid ERA5-Land (~9 km) yang "
+        "memiliki jeda rilis ~5 hari, bukan pengukuran kelembapan tanah langsung di petak sawah; hujan konvektif "
+        "lokal skala sub-kilometer, selisih umpan prakiraan harian BMKG/ECMWF IFS terhadap reanalisis ERA5-Land, "
+        "serta variasi perkolasi antarpetak dapat menimbulkan deviasi dengan kondisi lapangan (Irwandi et al., 2023). "
         "Kedua, persamaan FAO-56 dalam simulasi ini belum memasukkan catatan debit aktual pintu irigasi teknis waduk "
         "atau pemompaan harian, sehingga pada daerah irigasi teknis penuh nilai Dr,t harus diperbarui dengan log "
         "pengairan P3A. Ketiga, analisis deret waktu menunjukkan bahwa performa paling menantang muncul pada musim "
-        "peralihan (cakupan ACI 86,6%) serta jendela transisi mendadak El Nino 2023 (jendela terburuk 90 hari 75,6%) "
-        "akibat jeda kausal 7 hari. Keempat, estimasi biaya pada Tabel 6 dan potensi dampaknya terhadap hasil gabah "
-        "masih bersifat proyeksi rancangan yang memerlukan pembuktian lapangan.",
+        "peralihan (cakupan ACI " + f_id(cr["AGRI-CP (Delayed ACI-CQR)"]["seasonal"]["Peralihan (AM/ON)"]["coverage"]*100, 1)
+        + "%) serta jendela transisi mendadak El Nino 2023 (jendela terburuk 90 hari "
+        + f_id(st["Delayed ACI-CQR"]["worst_90d_coverage"]*100, 1) + "%) akibat jeda kausal 7 hari. Keempat, estimasi "
+        "biaya pada Tabel 6 dan potensi dampaknya terhadap hasil gabah masih bersifat proyeksi rancangan yang "
+        "memerlukan pembuktian lapangan.",
         first_line_indent=1.0
     )
 
@@ -973,12 +1064,14 @@ def build_manuscript():
         doc,
         "Oleh sebab itu, diusulkan uji coba terkendali selama dua musim tanam (12 bulan) di dua kecamatan percontohan "
         "(misalnya Lamongan dan Jember) dengan tiga syarat berhenti ({{i}}stop/go gate criteria{{/i}}) yang ketat: "
-        "(1) korelasi proksi defisit AGRI-CP terhadap pengukuran langsung tinggi muka air pipa AWD manual di petak "
-        "demplot mencapai {{i}}r{{/i}} ≥ 0,75; (2) cakupan empiris interval 90% pada musim peralihan terjaga ≥ 85% "
-        "dengan proporsi eskalasi Zona 3 tidak melebihi 10% hari tanam; dan (3) minimal 70% kelompok tani peserta "
-        "menilai buletin jadwal H+7 mudah dipahami serta membantu efisiensi pengaturan pompa atau tenaga pengairan. "
-        "Apabila salah satu kriteria belum tercapai, wajib dilakukan koreksi bias kuantil dengan data stasiun BMKG "
-        "lokal sebelum perluasan tahap berikutnya.",
+        "(1) korelasi proksi defisit air AGRI-CP (Dr,t) terhadap pengukuran langsung tinggi muka air pipa paralon AWD "
+        "manual di petak demplot mencapai korelasi negatif kuat r <= -0,75 (semakin tinggi defisit air proksi, "
+        "semakin rendah tinggi muka air di dalam pipa AWD; atau setara r >= 0,75 terhadap kedalaman penurunan muka "
+        "air di bawah permukaan tanah); (2) cakupan empiris interval 90% pada musim peralihan terjaga >= 85% dengan "
+        "proporsi eskalasi Zona 3 tidak melebihi 10% hari tanam; dan (3) minimal 70% kelompok tani peserta menilai "
+        "buletin jadwal H+7 mudah dipahami serta membantu efisiensi pengaturan pompa atau tenaga pengairan. Apabila "
+        "salah satu kriteria belum tercapai, wajib dilakukan koreksi bias kuantil dengan data stasiun BMKG lokal "
+        "sebelum perluasan tahap berikutnya.",
         first_line_indent=1.0
     )
 
@@ -993,20 +1086,32 @@ def build_manuscript():
         "estimasi proksi neraca air zona akar FAO-56, LightGBM spasial-invarian, {{i}}Delayed Adaptive Conformal "
         "Inference{{/i}} (ACI-CQR), dan protokol selektif 3-zona Mondrian sebagai instrumen berbiaya rendah untuk "
         "membantu pengelolaan risiko stres air bagi petani gurem Indonesia. Evaluasi pada arsip aktual ERA5-Land "
-        "(2015-2025) lintas delapan sentra lumbung padi (lima wilayah latih dan tiga wilayah uji baru {{i}}zero-shot{{/i}}) "
-        "dengan jeda penyangga 7 hari tanpa kebocoran batas menghasilkan empat kesimpulan empiris utama. Pertama, "
-        "integrasi fitur proksi fisika FAO-56 menghasilkan MAE terbaik 8,25 mm (R2 0,891) dan memangkas galat 27,5% "
-        "dibanding fitur cuaca mentah (11,38 mm), dengan ketahanan tinggi lintas lima variasi tekstur tanah dan fase "
-        "tumbuh padi (NMAE 7,1-9,8% TAW; cakupan ACI 89,4-89,8%). Kedua, meskipun Static CQR lebih sempit pada tahun "
-        "normal (MPIW 30,54 vs 33,62 mm), Delayed ACI-CQR menunjukkan ketangguhan lebih baik terhadap guncangan iklim dan "
-        "perpindahan wilayah: mengangkat cakupan jendela terburuk 90 hari saat transisi La Nina ke El Nino 2023 dari "
-        "67,8% menjadi 75,6% (+7,8 poin) serta menstabilkan cakupan tiga wilayah baru (Ngawi, Karawang, Lampung Tengah) "
-        "pada rentang rapat 87,7-89,8% (vs 83,1-94,2% pada Static CQR). Ketiga, protokol 3-zona Mondrian mencapai "
-        "cakupan empiris 96,33% dan memangkas kesalahan keputusan tegas 17,8% (akurasi 96,25%) dengan eskalasi PPL "
-        "hanya 1,9%. Keempat, ukuran bundel 3,61 MB, median latensi CPU 4,80 ms, alur sinkronisasi luring-utama "
-        "(< 50 KB), dan estimasi rancangan CAPEX pilot Rp 21,5 juta per kecamatan menunjukkan kelayakan integrasi "
-        "langsung ke jaringan BPP Kecamatan sebagai bagian dari strategi multifaktorial mengejar daya saing agribisnis "
-        "nasional secara inklusif.",
+        "(2015-2025) lintas delapan sentra lumbung padi (lima wilayah latih dan tiga wilayah uji baru) dengan jeda "
+        "penyangga 7 hari tanpa kebocoran batas serta {{i}}Moving Block Bootstrap{{/i}} 14 hari menghasilkan empat "
+        "kesimpulan empiris utama. Pertama, integrasi fitur proksi fisika FAO-56 menghasilkan MAE terbaik "
+        + f_id(rm["AGRI-CP (LightGBM)"]["MAE"]) + " mm (R2 " + f_id(rm["AGRI-CP (LightGBM)"]["R2"], 3) + ") dan "
+        "memangkas galat " + f_id(reg_mae_red_pct, 1) + "% dibanding fitur cuaca mentah ("
+        + f_id(ab["reg_raw_weather"]["MAE"]) + " mm), dengan ketahanan tinggi lintas lima skenario sensitivitas "
+        "tekstur tanah dan fase tumbuh padi yang dilatih ulang identik (NMAE " + f_id(min(sn_nmaes), 1) + "-"
+        + f_id(max(sn_nmaes), 1) + "% TAW; cakupan ACI " + f_id(min(sn_covs), 1) + "-" + f_id(max(sn_covs), 1)
+        + "%). Kedua, meskipun Static CQR lebih sempit pada tahun normal (MPIW "
+        + f_id(cr["Static CQR (Split)"]["mpiw_mm"]) + " vs " + f_id(cr["AGRI-CP (Delayed ACI-CQR)"]["mpiw_mm"])
+        + " mm), Delayed ACI-CQR menunjukkan ketangguhan lebih baik terhadap guncangan iklim dan perpindahan wilayah: "
+        "mengangkat cakupan jendela terburuk 90 hari saat transisi La Nina ke El Nino 2023 dari "
+        + f_id(st["Static CQR"]["worst_90d_coverage"]*100, 1) + "% menjadi "
+        + f_id(st["Delayed ACI-CQR"]["worst_90d_coverage"]*100, 1) + "% serta dengan bobot LightGBM tetap beku "
+        "menstabilkan cakupan tiga wilayah baru (Ngawi, Karawang, Lampung Tengah) melalui adaptasi skalar daring pada "
+        "rentang rapat " + f_id(min(zs_aci_covs), 1) + "-" + f_id(max(zs_aci_covs), 1) + "% (vs "
+        + f_id(min(zs_stat_covs), 1) + "-" + f_id(max(zs_stat_covs), 1) + "% pada Static CQR beku). Ketiga, protokol "
+        "3-zona Mondrian mencapai cakupan empiris " + f_id(sc["marginal_coverage"]*100) + "% dan memangkas kesalahan "
+        "keputusan tegas " + f_id(sc["error_rate_reduction_pct"], 1) + "% (akurasi "
+        + f_id(sc["decisive_singleton_accuracy"]*100) + "%) dengan eskalasi PPL hanya "
+        + f_id(sc["pct_abstain_verifikasi"]*100, 1) + "%. Keempat, ukuran bundel " + f_id(cb["bundle_size_mb"])
+        + " MB, median latensi CPU " + f_id(cb["single_inference_median_ms"]) + " ms pada prosesor Intel Core "
+        "i5-13420H tanpa GPU, alur sinkronisasi luring-utama (< 50 KB) lengkap dengan protokol cadangan data tertunda, "
+        "dan estimasi rancangan CAPEX pilot Rp 21,5 juta per kecamatan menunjukkan kelayakan integrasi langsung ke "
+        "jaringan BPP Kecamatan sebagai bagian dari strategi multifaktorial mengejar daya saing agribisnis nasional "
+        "secara inklusif.",
         first_line_indent=1.0
     )
 
@@ -1104,21 +1209,30 @@ def build_manuscript():
         if not found:
             missing_in_body.append((key, entry["author_year"]))
 
-    menjamin_cnt = len(re.findall(r"menjamin|terjamin", full_body, re.I))
+    menjamin_cnt = len(re.findall(r"menjamin|terjamin|terbukti|membuktikan", full_body, re.I))
     placeholders = re.findall(r"\[(?:Nama|Program|Inisial|email|Kota)[^\]]*\]", full_body, re.I)
+    brace_leaks = full_body.count("{{") + full_body.count("}}")
+    excl_cnt = full_body.count("!")
+    raw_alpha_cnt = len(re.findall(r"\balpha\b", full_body))
 
     print("\n=== AUTOMATED FORENSIC REVISION AUDIT ===")
     print(f"Total References in Daftar Pustaka: {len(REFS)}")
     print(f"Orphan References (NOT cited in body): {len(missing_in_body)}")
     if missing_in_body:
         for m in missing_in_body: print("  ORPHAN:", m)
-    print(f"'menjamin/terjamin' occurrences (Poin 4 target=0): {menjamin_cnt}")
+    print(f"'menjamin/terjamin/terbukti/membuktikan' count (target=0): {menjamin_cnt}")
     print(f"Em-dash count: {full_body.count(chr(8212))}")
     print(f"Stray asterisks (** / *): {full_body.count('**')} / {full_body.count('*')}")
+    print(f"Stray markup braces ({{ / }}): {brace_leaks}")
+    print(f"Exclamation marks (!): {excl_cnt}")
+    print(f"Unreplaced ASCII 'alpha' word: {raw_alpha_cnt}")
     print(f"Remaining placeholders: {len(placeholders)}")
     print(f"Body word count (excl. References): {len(full_body.split())}")
     assert len(missing_in_body) == 0, f"Orphan references found: {missing_in_body}"
-    assert menjamin_cnt == 0, f"Found forbidden absolute 'menjamin' ({menjamin_cnt})"
+    assert menjamin_cnt == 0, f"Found forbidden absolute overclaim ({menjamin_cnt})"
+    assert brace_leaks == 0, f"Found markup brace leak ({brace_leaks})"
+    assert excl_cnt == 0, f"Found informal exclamation mark ({excl_cnt})"
+    assert raw_alpha_cnt == 0, f"Found unreplaced ASCII alpha ({raw_alpha_cnt})"
     assert len(placeholders) == 0, f"Placeholders left: {placeholders}"
 
 if __name__ == "__main__":

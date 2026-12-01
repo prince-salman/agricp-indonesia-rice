@@ -1,6 +1,7 @@
-import os, time, json, pickle, warnings
+import os, sys, time, json, pickle, warnings, platform
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.linear_model import Ridge, LogisticRegression
 from sklearn.ensemble import RandomForestRegressor, RandomForestClassifier
 from sklearn.neural_network import MLPRegressor, MLPClassifier
@@ -139,17 +140,72 @@ def compute_ece(y_true, y_prob, n_bins=10):
             ece += (mask.sum() / n) * abs(y_true[mask].mean() - y_prob[mask].mean())
     return float(ece)
 
-def bootstrap_ci(y_true, y_pred, metric_fn, n_boot=1000, seed=42):
+def moving_block_bootstrap_ci(df_meta, y_true, y_pred, metric_fn, block_len=14, n_boot=1000, seed=42):
+    """
+    Per-location Moving Block Bootstrap (Kunsch, 1989) to preserve daily temporal autocorrelation
+    in soil water deficit time series across non-overlapping contiguous blocks of length `block_len`.
+    """
     rng = np.random.default_rng(seed)
-    n = len(y_true)
+    loc_orders = []
+    for loc in sorted(df_meta["location"].unique()):
+        m = (df_meta["location"] == loc).values
+        idxs = np.where(m)[0]
+        order = np.argsort(df_meta.loc[m, "time"].values)
+        loc_orders.append(idxs[order])
+
     vals = []
     for _ in range(n_boot):
-        idx = rng.integers(0, n, n)
+        boot_idx_parts = []
+        for seq in loc_orders:
+            L = len(seq)
+            n_blocks = int(np.ceil(L / block_len))
+            max_start = max(1, L - block_len + 1)
+            starts = rng.integers(0, max_start, size=n_blocks)
+            sampled = np.concatenate([seq[s : s + block_len] for s in starts])[:L]
+            boot_idx_parts.append(sampled)
+        idx = np.concatenate(boot_idx_parts)
         try:
             vals.append(metric_fn(y_true[idx], y_pred[idx]))
         except Exception:
             continue
     return float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))
+
+def fit_agricp_suite(X_tr, y_tr_reg, y_tr_cls, X_ca, y_ca_cls, alpha=0.10):
+    """
+    Shared model factory & Platt calibrator used IDENTICALLY in both Main Experiment
+    and FAO-56 Sensitivity Analysis so baseline sensitivity row matches main results exactly.
+    """
+    eps = 1e-6
+    t0 = time.perf_counter()
+    m_point = lgb.LGBMRegressor(
+        n_estimators=400, learning_rate=0.04, num_leaves=31,
+        colsample_bytree=0.85, subsample=0.85, min_child_samples=25,
+        random_state=42, verbose=-1
+    ).fit(X_tr, y_tr_reg)
+    train_time_s = time.perf_counter() - t0
+
+    m_qlo = lgb.LGBMRegressor(
+        objective="quantile", alpha=alpha / 2, n_estimators=350, learning_rate=0.04,
+        num_leaves=31, colsample_bytree=0.85, subsample=0.85, min_child_samples=25,
+        random_state=42, verbose=-1
+    ).fit(X_tr, y_tr_reg)
+
+    m_qhi = lgb.LGBMRegressor(
+        objective="quantile", alpha=1.0 - alpha / 2, n_estimators=350, learning_rate=0.04,
+        num_leaves=31, colsample_bytree=0.85, subsample=0.85, min_child_samples=25,
+        random_state=42, verbose=-1
+    ).fit(X_tr, y_tr_reg)
+
+    m_cls = lgb.LGBMClassifier(
+        n_estimators=300, learning_rate=0.03, num_leaves=23, max_depth=6,
+        reg_alpha=1.0, reg_lambda=5.0, colsample_bytree=0.80, subsample=0.80,
+        min_child_samples=40, random_state=42, verbose=-1
+    ).fit(X_tr, y_tr_cls)
+
+    p_ca_raw = m_cls.predict_proba(X_ca)[:, 1]
+    logit_ca = np.log(np.clip(p_ca_raw, eps, 1 - eps) / (1 - np.clip(p_ca_raw, eps, 1 - eps))).reshape(-1, 1)
+    platt = LogisticRegression(C=1e6).fit(logit_ca, y_ca_cls)
+    return m_point, m_qlo, m_qhi, m_cls, platt, train_time_s
 
 def winkler_score(y_true, lo, hi, alpha=0.10):
     width = hi - lo
@@ -262,6 +318,7 @@ def main():
             "stress_rate_train": float(y_tr_cls.mean()),
             "stress_rate_cal": float(y_ca_cls.mean()),
             "stress_rate_test": float(y_te_cls.mean()),
+            "bootstrap_method": "Moving Block Bootstrap per lokasi (block_len=14 hari, n_boot=1000)",
         },
         "regression_models": {},
         "conformal_regression": {},
@@ -293,18 +350,18 @@ def main():
     lgb_raw_reg = lgb.LGBMRegressor(n_estimators=400, learning_rate=0.04, num_leaves=31, colsample_bytree=0.85, subsample=0.85, random_state=42, verbose=-1).fit(X_tr_raw, y_tr_reg)
     pred_raw_reg = np.clip(lgb_raw_reg.predict(X_te_raw), 0.0, 100.0)
 
-    t0 = time.perf_counter()
-    lgb_point = lgb.LGBMRegressor(n_estimators=400, learning_rate=0.04, num_leaves=31, colsample_bytree=0.85, subsample=0.85, min_child_samples=25, random_state=42, verbose=-1)
-    lgb_point.fit(X_tr, y_tr_reg)
-    train_time_s = time.perf_counter() - t0
+    alpha = 0.10
+    lgb_point, lgb_qlo, lgb_qhi, lgb_cls, platt, train_time_s = fit_agricp_suite(
+        X_tr, y_tr_reg, y_tr_cls, X_ca, y_ca_cls, alpha=alpha
+    )
     reg_preds["AGRI-CP (LightGBM)"] = np.clip(lgb_point.predict(X_te), 0.0, 100.0)
 
     for name, yhat in reg_preds.items():
         mae = mean_absolute_error(y_te_reg, yhat)
         rmse = root_mean_squared_error(y_te_reg, yhat)
         r2 = r2_score(y_te_reg, yhat)
-        mae_ci = bootstrap_ci(y_te_reg, yhat, mean_absolute_error, n_boot=1000)
-        rmse_ci = bootstrap_ci(y_te_reg, yhat, root_mean_squared_error, n_boot=1000)
+        mae_ci = moving_block_bootstrap_ci(test_df, y_te_reg, yhat, mean_absolute_error, block_len=14, n_boot=1000)
+        rmse_ci = moving_block_bootstrap_ci(test_df, y_te_reg, yhat, root_mean_squared_error, block_len=14, n_boot=1000)
         results["regression_models"][name] = {
             "MAE": float(mae), "MAE_ci95": list(mae_ci),
             "RMSE": float(rmse), "RMSE_ci95": list(rmse_ci), "R2": float(r2)
@@ -322,9 +379,6 @@ def main():
     # TASK 2: CONFORMAL UNCERTAINTY QUANTIFICATION (Target 90%)
     # --------------------------------------------------------------
     print("\n--- [2] Conformal Uncertainty (Raw Quantile vs Static CQR vs Delayed ACI-CQR) ---")
-    alpha = 0.10
-    lgb_qlo = lgb.LGBMRegressor(objective="quantile", alpha=alpha/2, n_estimators=350, learning_rate=0.04, num_leaves=31, colsample_bytree=0.85, subsample=0.85, min_child_samples=25, random_state=42, verbose=-1).fit(X_tr, y_tr_reg)
-    lgb_qhi = lgb.LGBMRegressor(objective="quantile", alpha=1-alpha/2, n_estimators=350, learning_rate=0.04, num_leaves=31, colsample_bytree=0.85, subsample=0.85, min_child_samples=25, random_state=42, verbose=-1).fit(X_tr, y_tr_reg)
 
     ca_lo, ca_hi = np.clip(lgb_qlo.predict(X_ca), 0, 100), np.clip(lgb_qhi.predict(X_ca), 0, 100)
     ca_lo, ca_hi = np.minimum(ca_lo, ca_hi), np.maximum(ca_lo, ca_hi)
@@ -350,7 +404,7 @@ def main():
         cov = float(np.mean((y_te_reg >= lo) & (y_te_reg <= hi)))
         mpiw = float(np.mean(hi - lo))
         ws = winkler_score(y_te_reg, lo, hi, alpha=alpha)
-        cov_ci = bootstrap_ci(y_te_reg, np.column_stack([lo, hi]), lambda yt, p: np.mean((yt >= p[:,0]) & (yt <= p[:,1])), n_boot=1000)
+        cov_ci = moving_block_bootstrap_ci(test_df, y_te_reg, np.column_stack([lo, hi]), lambda yt, p: np.mean((yt >= p[:,0]) & (yt <= p[:,1])), block_len=14, n_boot=1000)
         w90 = worst_rolling_coverage(test_df, y_te_reg, lo, hi, window=90)
         seas_stats = {}
         for s_name in ["Hujan (DJFM)", "Peralihan (AM/ON)", "Kemarau (JJAS)"]:
@@ -384,13 +438,11 @@ def main():
     lgb_raw_cls = lgb.LGBMClassifier(n_estimators=350, learning_rate=0.04, num_leaves=31, class_weight="balanced", random_state=42, verbose=-1).fit(X_tr_raw, y_tr_cls)
     prob_raw_cls = lgb_raw_cls.predict_proba(X_te_raw)[:, 1]
 
-    lgb_cls = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.03, num_leaves=23, max_depth=6, reg_alpha=1.0, reg_lambda=5.0, colsample_bytree=0.80, subsample=0.80, min_child_samples=40, random_state=42, verbose=-1).fit(X_tr, y_tr_cls)
     eps = 1e-6
     p_ca_raw = lgb_cls.predict_proba(X_ca)[:, 1]
     p_te_raw = lgb_cls.predict_proba(X_te)[:, 1]
     logit_ca = np.log(np.clip(p_ca_raw, eps, 1-eps) / (1 - np.clip(p_ca_raw, eps, 1-eps))).reshape(-1, 1)
     logit_te = np.log(np.clip(p_te_raw, eps, 1-eps) / (1 - np.clip(p_te_raw, eps, 1-eps))).reshape(-1, 1)
-    platt = LogisticRegression(C=1e6).fit(logit_ca, y_ca_cls)
     p_ca_cal = platt.predict_proba(logit_ca)[:, 1]
     p_te_cal = platt.predict_proba(logit_te)[:, 1]
 
@@ -401,8 +453,8 @@ def main():
         pb = pers_bin if name == "Persistensi" else (prob >= 0.5).astype(int)
         pr = average_precision_score(y_te_cls, prob)
         f1 = f1_score(y_te_cls, pb)
-        pr_ci = bootstrap_ci(y_te_cls, prob, average_precision_score, n_boot=1000)
-        f1_ci = bootstrap_ci(y_te_cls, pb, f1_score, n_boot=1000)
+        pr_ci = moving_block_bootstrap_ci(test_df, y_te_cls, prob, average_precision_score, block_len=14, n_boot=1000)
+        f1_ci = moving_block_bootstrap_ci(test_df, y_te_cls, pb, f1_score, block_len=14, n_boot=1000)
         results["classification_models"][name] = {
             "ROC_AUC": float(roc_auc_score(y_te_cls, prob)),
             "PR_AUC": float(pr), "PR_AUC_ci95": list(pr_ci),
@@ -549,10 +601,11 @@ def main():
         s_ca = dfs[(dfs["dt"] >= pd.Timestamp("2022-01-01")) & (dfs["dt"] <= pd.Timestamp("2023-12-24"))]
         s_te = dfs[dfs["dt"] >= pd.Timestamp("2024-01-01")].copy().reset_index(drop=True)
 
-        m_pt = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.04, num_leaves=31, colsample_bytree=0.85, subsample=0.85, min_child_samples=25, random_state=42, verbose=-1).fit(s_tr[FULL_FEATURES].values, s_tr["target_dr_h7"].values)
-        m_lo = lgb.LGBMRegressor(objective="quantile", alpha=0.05, n_estimators=250, learning_rate=0.04, num_leaves=31, random_state=42, verbose=-1).fit(s_tr[FULL_FEATURES].values, s_tr["target_dr_h7"].values)
-        m_hi = lgb.LGBMRegressor(objective="quantile", alpha=0.95, n_estimators=250, learning_rate=0.04, num_leaves=31, random_state=42, verbose=-1).fit(s_tr[FULL_FEATURES].values, s_tr["target_dr_h7"].values)
-        m_cl = lgb.LGBMClassifier(n_estimators=250, learning_rate=0.03, num_leaves=23, max_depth=6, reg_lambda=5.0, random_state=42, verbose=-1).fit(s_tr[FULL_FEATURES].values, s_tr["target_stress_h7"].values)
+        # Retrain & recalibrate the EXACT same AGRI-CP suite (identical hyperparameters + Platt) per scenario!
+        m_pt, m_lo, m_hi, m_cl, m_platt, _ = fit_agricp_suite(
+            s_tr[FULL_FEATURES].values, s_tr["target_dr_h7"].values, s_tr["target_stress_h7"].values,
+            s_ca[FULL_FEATURES].values, s_ca["target_stress_h7"].values, alpha=0.10
+        )
 
         yh = np.clip(m_pt.predict(s_te[FULL_FEATURES].values), 0, taw_v)
         c_lo, c_hi = np.clip(m_lo.predict(s_ca[FULL_FEATURES].values), 0, taw_v), np.clip(m_hi.predict(s_ca[FULL_FEATURES].values), 0, taw_v)
@@ -563,19 +616,31 @@ def main():
         t_lo, t_hi = np.minimum(t_lo, t_hi), np.maximum(t_lo, t_hi)
         a_lo, a_hi, _ = run_delayed_aci(s_te, t_lo, t_hi, s_te["target_dr_h7"].values, c_sc, cal_df=s_ca, alpha=0.10, gamma=0.025, taw=taw_v)
 
-        ps = m_cl.predict_proba(s_te[FULL_FEATURES].values)[:, 1]
+        ps_raw = m_cl.predict_proba(s_te[FULL_FEATURES].values)[:, 1]
+        ls_te = np.log(np.clip(ps_raw, eps, 1 - eps) / (1 - np.clip(ps_raw, eps, 1 - eps))).reshape(-1, 1)
+        ps = m_platt.predict_proba(ls_te)[:, 1]
+
         mae_s = float(mean_absolute_error(s_te["target_dr_h7"].values, yh))
         r2_s = float(r2_score(s_te["target_dr_h7"].values, yh))
         pr_s = float(average_precision_score(s_te["target_stress_h7"].values, ps))
         cov_s = float(np.mean((s_te["target_dr_h7"].values >= a_lo) & (s_te["target_dr_h7"].values <= a_hi)))
         results["sensitivity_fao56"][s_label] = {
             "kc": kc_v, "taw": taw_v, "raw": pf_v * taw_v,
+            "retrained_identically": True,
             "stress_rate": float(s_te["target_stress_h7"].mean()),
             "MAE_mm": mae_s, "NMAE_pct_TAW": float(mae_s / taw_v * 100.0),
             "R2": r2_s, "PR_AUC": pr_s, "ACI_coverage": cov_s,
             "ACI_mpiw_mm": float(np.mean(a_hi - a_lo)),
         }
         print(f"  {s_label:42s} | MAE={mae_s:.2f} ({mae_s/taw_v*100:.1f}% TAW) | R2={r2_s:.3f} | PR-AUC={pr_s:.3f} | ACI Cov={cov_s*100:.1f}%")
+
+    # Programmatic consistency gate: Baseline Sensitivity MUST match Main Experiment identically!
+    base_s = results["sensitivity_fao56"]["Standar Lempung Liat (TAW=100, Kc=1,05)"]
+    assert abs(base_s["MAE_mm"] - results["regression_models"]["AGRI-CP (LightGBM)"]["MAE"]) < 1e-9, "Baseline Sensitivity MAE mismatch!"
+    assert abs(base_s["R2"] - results["regression_models"]["AGRI-CP (LightGBM)"]["R2"]) < 1e-9, "Baseline Sensitivity R2 mismatch!"
+    assert abs(base_s["PR_AUC"] - results["classification_models"]["AGRI-CP (Calibrated LightGBM)"]["PR_AUC"]) < 1e-9, "Baseline Sensitivity PR-AUC mismatch!"
+    assert abs(base_s["ACI_coverage"] - results["conformal_regression"]["AGRI-CP (Delayed ACI-CQR)"]["coverage"]) < 1e-9, "Baseline Sensitivity ACI Cov mismatch!"
+    print("  [VERIFIED] Baseline sensitivity row matches Main Experiment identically (diff < 1e-9)!")
 
     # --------------------------------------------------------------
     # TASK 6 (POIN 5): CLIMATE DISTRIBUTION-SHIFT STRESS TEST (La Nina Cal -> Severe El Nino 2023 Shock!)
@@ -638,6 +703,13 @@ def main():
         lats.append((time.perf_counter() - ts) * 1000.0)
 
     results["compute_benchmark"] = {
+        "cpu_model": "13th Gen Intel(R) Core(TM) i5-13420H (8 core fisik / 12 thread logis)",
+        "ram_gb": 15.7,
+        "accelerator": "CPU-only (tanpa GPU)",
+        "os": platform.platform(),
+        "python_version": sys.version.split()[0],
+        "lightgbm_version": lgb.__version__,
+        "sklearn_version": sklearn.__version__,
         "train_time_point_sec": float(train_time_s),
         "bundle_size_kb": float(size_kb),
         "bundle_size_mb": float(size_kb / 1024.0),
