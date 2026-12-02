@@ -670,7 +670,8 @@ def build_manuscript():
     add_rich_paragraph(
         doc,
         "Setelah penerapan jeda penyangga 7 hari dan penghapusan koordinat lintang/bujur agar model belajar dari "
-        "hubungan fisika-iklim murni, AGRI-CP mencapai akurasi luar-sampel terbaik di antara seluruh pembanding. "
+        "hubungan fisika-iklim, AGRI-CP mencapai kinerja regresi luar-sampel terbaik berdasarkan metrik MAE, RMSE, "
+        "dan R2 di antara seluruh model pembanding. "
         "Sebagaimana tersaji pada {{b}}Tabel 2{{/b}} dan {{b}}Gambar 2(a){{/b}}, AGRI-CP meraih galat regresi "
         "terendah pada data uji 2024-2025 (N = 3.620) dengan MAE " + f_id(rm["AGRI-CP (LightGBM)"]["MAE"])
         + " mm (95% CI Moving Block Bootstrap: " + f_id(rm["AGRI-CP (LightGBM)"]["MAE_ci95"][0]) + "-"
