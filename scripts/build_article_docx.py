@@ -383,10 +383,12 @@ def build_manuscript():
         "Namun, dari sisi efisiensi hasil per satuan luas, produktivitas serealia Vietnam meningkat dari 5.177,5 kg/ha "
         "pada tahun 2010 menjadi 6.037,8 kg/ha pada tahun 2024 (tumbuh 16,6%), sedangkan Indonesia bergerak lebih lambat "
         "dari 4.872,4 kg/ha menjadi 5.421,4 kg/ha pada periode yang sama (World Bank, 2024). Selisih produktivitas "
-        "tersebut melebar lebih dari dua kali lipat dari 305,1 kg/ha (2010) menjadi 616,4 kg/ha (2024). Bahkan di "
-        "Provinsi Jawa Timur sebagai sentra produksi padi terbesar nasional dengan produksi 9,27 juta ton gabah kering "
-        "giling dari luas panen 1,62 juta hektare, produktivitas rata-rata tercatat 57,33 kuintal per hektare, masih "
-        "di bawah rerata nasional Vietnam (Badan Pusat Statistik [BPS], 2024).",
+        "serealia tersebut melebar lebih dari dua kali lipat dari 305,1 kg/ha (2010) menjadi 616,4 kg/ha (2024). Pada "
+        "tingkat komoditas padi domestik (yang berbeda cakupan indikatornya dari agregat serealia World Bank sehingga "
+        "tidak dibandingkan secara langsung lintas indikator), Provinsi Jawa Timur sebagai sentra produksi padi "
+        "terbesar nasional mencatat produksi 9,27 juta ton gabah kering giling dari luas panen 1,62 juta hektare "
+        "dengan produktivitas padi rata-rata 57,33 kuintal per hektare (Badan Pusat Statistik [BPS], 2024), "
+        "menegaskan besarnya skala hamparan sawah nasional yang bergantung pada efisiensi pengelolaan air.",
         first_line_indent=1.0
     )
 
@@ -954,9 +956,10 @@ def build_manuscript():
         + f_id(min(sn_r2s), 3) + " hingga " + f_id(max(sn_r2s), 3) + ", PR-AUC klasifikasi bertahan di "
         + f_id(min(sn_prs), 3) + " hingga " + f_id(max(sn_prs), 3) + ", dan cakupan empiris Delayed ACI-CQR sangat "
         "stabil pada " + f_id(min(sn_covs), 1) + "% hingga " + f_id(max(sn_covs), 1) + "%. Temuan ini menunjukkan "
-        "bahwa meskipun parameter lokal sawah bergeser akibat perbedaan tekstur tanah berpasir vs liat berat maupun "
-        "perpindahan fase vegetatif ke generatif, arsitektur AGRI-CP mampu mempertahankan kualitas prediksi dan "
-        "kalibrasi ketidakpastian secara konsisten.",
+        "bahwa ketika parameter lokal sawah bergeser akibat perbedaan tekstur tanah berpasir versus liat berat maupun "
+        "perpindahan fase vegetatif ke generatif, arsitektur dan alur pemodelan AGRI-CP mampu mempertahankan kualitas "
+        "prediksi serta kalibrasi ketidakpastian secara konsisten setelah dilatih dan dikalibrasi ulang pada "
+        "masing-masing skenario (bukan dengan memakai satu model tunggal yang sama tanpa pelatihan ulang).",
         first_line_indent=1.0
     )
 
@@ -991,10 +994,10 @@ def build_manuscript():
         "total bundel empat model beserta kalibrator hanya " + f_id(cb["bundle_size_mb"]) + " MB ("
         + f_id(cb["bundle_size_kb"], 0) + " KB), dan median latensi inferensi tunggal (500 kali eksekusi berurutan) "
         "sebesar " + f_id(cb["single_inference_median_ms"]) + " ms (persentil ke-95 sebesar "
-        + f_id(cb["single_inference_p95_ms"]) + " ms). Perlu dibedakan tegas antara waktu komputasi AI (< 10 ms per "
-        "kecamatan) dan waktu respons fisik lapangan (koordinasi pembukaan pintu irigasi tersier P3A atau penjadwalan "
-        "pompa kelompok tani selama 1-3 hari), sehingga jendela prakiraan H+7 menyediakan bantalan operasional yang "
-        "realistis.",
+        + f_id(cb["single_inference_p95_ms"]) + " ms). Perlu dibedakan tegas antara waktu komputasi AI (median "
+        + f_id(cb["single_inference_median_ms"]) + " ms per kecamatan pada perangkat uji) dan waktu respons fisik "
+        "lapangan (koordinasi pembukaan pintu irigasi tersier P3A atau penjadwalan pompa kelompok tani selama 1-3 "
+        "hari), sehingga jendela prakiraan H+7 menyediakan bantalan operasional yang realistis.",
         first_line_indent=1.0
     )
 
@@ -1070,8 +1073,11 @@ def build_manuscript():
         "air di bawah permukaan tanah); (2) cakupan empiris interval 90% pada musim peralihan terjaga >= 85% dengan "
         "proporsi eskalasi Zona 3 tidak melebihi 10% hari tanam; dan (3) minimal 70% kelompok tani peserta menilai "
         "buletin jadwal H+7 mudah dipahami serta membantu efisiensi pengaturan pompa atau tenaga pengairan. Apabila "
-        "salah satu kriteria belum tercapai, wajib dilakukan koreksi bias kuantil dengan data stasiun BMKG lokal "
-        "sebelum perluasan tahap berikutnya.",
+        "salah satu kriteria belum tercapai sebelum perluasan tahap berikutnya, tindak lanjut perbaikan disesuaikan "
+        "dengan akar permasalahannya: kegagalan kriteria (1) atau (2) ditangani melalui koreksi bias kuantil berbasis "
+        "data stasiun BMKG/penakar hujan lokal serta penyetelan parameter TAW/Kc setempat, sedangkan kegagalan "
+        "kriteria (3) ditangani melalui perbaikan cara penyampaian informasi, format visual buletin WhatsApp dan "
+        "papan jadwal desa, serta pendampingan komunikasi oleh penyuluh bersama pengurus P3A.",
         first_line_indent=1.0
     )
 
@@ -1109,7 +1115,7 @@ def build_manuscript():
         + f_id(sc["pct_abstain_verifikasi"]*100, 1) + "%. Keempat, ukuran bundel " + f_id(cb["bundle_size_mb"])
         + " MB, median latensi CPU " + f_id(cb["single_inference_median_ms"]) + " ms pada prosesor Intel Core "
         "i5-13420H tanpa GPU, alur sinkronisasi luring-utama (< 50 KB) lengkap dengan protokol cadangan data tertunda, "
-        "dan estimasi rancangan CAPEX pilot Rp 21,5 juta per kecamatan menunjukkan kelayakan integrasi langsung ke "
+        "dan estimasi rancangan CAPEX pilot Rp 21,5 juta per kecamatan menunjukkan potensi kelayakan integrasi ke "
         "jaringan BPP Kecamatan sebagai bagian dari strategi multifaktorial mengejar daya saing agribisnis nasional "
         "secara inklusif.",
         first_line_indent=1.0
